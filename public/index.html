@@ -347,6 +347,15 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
 /* Only enlarge the clickable chart-range labels; leave chart typography unchanged. */
 .period-tabs button{font-size:20px!important;line-height:1.45;padding:11px 14px}
 @media(max-width:700px){.period-tabs button{font-size:20px!important;line-height:1.4;padding:10px 6px;min-height:48px}}
+
+/* Chart frame compacting and plot expansion — keep width unchanged */
+.asset-detail-panel{height:auto!important;min-height:0!important;align-self:start}
+.asset-history-chart{height:350px!important;min-height:350px!important;max-height:350px!important;width:100%;padding:0!important}
+.asset-history-chart svg{display:block;width:100%!important;height:100%!important}
+@media(max-width:700px){
+ .asset-detail-panel{height:auto!important;min-height:0!important;padding:10px!important}
+ .asset-history-chart{height:330px!important;min-height:330px!important;max-height:330px!important}
+}
 </style><script>(function(){try{if(new URLSearchParams(location.search).get('mobile')==='1')document.documentElement.classList.add('mobile-view')}catch(e){}})();</script></head>
 <body><div class="layout">
 <aside class="sidebar">
@@ -663,7 +672,7 @@ function drawAssetChart(period){
  const first=subset[0],last=subset[subset.length-1];
  const span=Math.floor((Date.parse(last.date+"T00:00:00Z")-Date.parse(first.date+"T00:00:00Z"))/86400000)+1,incomplete=span<days*.8;
  const values=subset.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.12||Math.max(Math.abs(max)*.01,1);
- const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=1000,H=400,L=150,R=22,T=34,B=68,iw=W-L-R,ih=H-T-B;
+ const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=1000,H=360,L=120,R=22,T=22,B=54,iw=W-L-R,ih=H-T-B;
  const x=i=>L+(i/(subset.length-1))*iw,y=v=>T+((hi-v)/range)*ih;
  const path=subset.map((p,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+y(p.value).toFixed(2)).join(" ");
  const area=path+" L "+x(subset.length-1)+" "+(H-B)+" L "+L+" "+(H-B)+" Z";
