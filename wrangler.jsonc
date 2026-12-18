@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "iran-market-dashboard-web",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./public/"
+  }
+}
