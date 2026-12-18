@@ -403,7 +403,7 @@ async function loadData(){
  btn.disabled=true;
  btn.textContent="در حال دریافت...";
  try{
-  const res=await fetch("https://nerkhara.com/api/v1/latest.json",{cache:"no-store"});
+  const res=await fetch("/api/latest.php",{cache:"no-store"});
   if(!res.ok)throw new Error("منبع قیمت HTTP "+res.status+" برگرداند");
   const payload=await res.json();
   if(!Array.isArray(payload.items)||!payload.items.length)throw new Error("خوراک قیمت بازار خالی است");
@@ -428,7 +428,7 @@ async function loadData(){
   setConnection(true,payload.stale?"اتصال برقرار · آخرین داده ذخیره‌شده":"اتصال برقرار · داده زنده");
   let hist=null;
   try{
-   const historyResponse=await fetch("https://nerkhara.com/api/v1/history/usd.json",{cache:"no-store"});
+   const historyResponse=await fetch("/api/history.php?asset=usd",{cache:"no-store"});
    if(historyResponse.ok){
     const historyData=await historyResponse.json();
     if(Array.isArray(historyData.points)){
