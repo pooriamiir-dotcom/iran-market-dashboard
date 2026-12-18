@@ -178,7 +178,7 @@ html.mobile-view .mobile-bottom-nav a.active{background:#f2e3d5;color:#6c3f2e;fo
  <div class="side-note"><b>داده‌های زنده بازار</b>قیمت‌ها مستقیماً از خوراک عمومی NerkhAra دریافت می‌شوند و هر ۱۵ دقیقه به‌روزرسانی خواهند شد.</div>
 </aside>
 <main id="overview">
- <header class="topbar"><div class="heading"><h1>داشبورد بازار طلا و ارز</h1><p>نمای کلی بازار ایران · پایش قیمت‌ها و تحلیل حباب سکه</p></div><div class="top-actions"><a class="btn" id="viewModeLink" href="/mobile.html">نسخه موبایل</a><div class="live" id="connection"><i></i><span>در حال اتصال...</span></div><button class="btn" id="refresh">⟳ بروزرسانی</button></div></header>
+ <header class="topbar"><div class="heading"><h1>داشبورد بازار طلا و ارز</h1><p>نمای کلی بازار ایران · پایش قیمت‌ها و تحلیل حباب سکه</p></div><div class="top-actions"><a class="btn" id="viewModeLink" href="./mobile.html">نسخه موبایل</a><div class="live" id="connection"><i></i><span>در حال اتصال...</span></div><button class="btn" id="refresh">⟳ بروزرسانی</button></div></header>
  <div class="error" id="error"></div>
  <div class="section-head"><h2>شاخص‌های اصلی بازار</h2><span id="updated">در انتظار دریافت اطلاعات...</span></div>
  <section class="grid" id="metrics"><div class="empty">در حال دریافت قیمت‌های بازار...</div></section>
@@ -457,7 +457,7 @@ document.querySelector("#refresh").addEventListener("click",loadData);
 (function(){
  const isMobile=document.documentElement.classList.contains('mobile-view');
  const switchLink=document.querySelector('#viewModeLink');
- if(switchLink&&isMobile){switchLink.href='/';switchLink.textContent='نسخه کامل'}
+ if(switchLink&&isMobile){switchLink.href='./';switchLink.textContent='نسخه کامل'}
  document.querySelectorAll('.mobile-bottom-nav a').forEach(a=>a.addEventListener('click',()=>{
   document.querySelectorAll('.mobile-bottom-nav a').forEach(x=>x.classList.remove('active'));
   a.classList.add('active');
