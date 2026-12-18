@@ -352,6 +352,13 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
  .asset-detail-panel{height:auto!important;min-height:0!important;padding:10px!important}
  .asset-history-chart{height:330px!important;min-height:330px!important;max-height:330px!important}
 }
+
+/* Stock symbol directory: fixed, read-only public navigation */
+.stock-symbol-directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0 18px}
+.stock-symbol-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;border:1px solid #DCE8E3;border-radius:15px;background:linear-gradient(145deg,#fff,#f2f7f4);color:#123458;text-decoration:none;box-shadow:0 5px 16px rgba(18,52,88,.07);font-weight:900}
+.stock-symbol-card:hover{border-color:#4E8D9C;transform:translateY(-1px)}
+.stock-symbol-card small{display:block;color:#58717A;font-size:10px;font-weight:500;margin-top:5px}
+.stock-symbol-back{margin:0 0 14px}
 </style><script>(function(){try{if(new URLSearchParams(location.search).get('mobile')==='1')document.documentElement.classList.add('mobile-view')}catch(e){}})();</script></head>
 <body><div class="layout">
 <aside class="sidebar">
@@ -910,5 +917,35 @@ function setupStockWatchlist(){
  draw();
 }
 loadStockResearch();setupStockWatchlist();
+
+function setupStockSymbolNavigation(){
+ const page=document.querySelector('#stocksPage');
+ const heading=page?.querySelector('.stock-section');
+ if(!page||!heading)return;
+ const directory=document.createElement('div');
+ directory.id='stockSymbolDirectory';
+ directory.className='stock-symbol-directory';
+ directory.innerHTML='<a class="stock-symbol-card" href="'+routeUrl({page:'stocks',symbol:'افق'})+'"><span>افق<small>فروشگاه‌های زنجیره‌ای افق کوروش</small></span><span aria-hidden="true">←</span></a>';
+ heading.after(directory);
+ const detailNodes=[...page.children].filter(el=>el!==heading&&el!==directory);
+ const params=new URLSearchParams(location.search);
+ const symbol=params.get('symbol');
+ const showDetail=symbol==='افق';
+ detailNodes.forEach(el=>el.hidden=!showDetail);
+ directory.hidden=showDetail;
+ if(showDetail){
+  const back=document.createElement('div');
+  back.className='page-actions stock-symbol-back';
+  back.innerHTML='<a class="btn" href="'+routeUrl({page:'stocks'})+'">← بازگشت به فهرست نمادها</a>';
+  heading.after(back);
+ }
+ const oldWatchlist=document.querySelector('#copyStockWatchlist')?.closest('.stock-panel');
+ if(oldWatchlist)oldWatchlist.remove();
+ if(!showDetail){
+  heading.querySelector('span').textContent='برای مشاهده پرونده تحلیلی، نماد موردنظر را انتخاب کن.';
+ }
+}
+
+setupStockSymbolNavigation();
 
 </script></body></html>
