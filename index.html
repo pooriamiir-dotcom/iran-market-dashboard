@@ -55,11 +55,62 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff8f1 0%,transparent 36%),va
 .metric-top{gap:10px}
 @media(max-width:700px){.metric-name{font-size:12px;min-height:32px;padding:6px 9px;max-width:calc(100% - 78px);border-radius:9px}}
 
+
+/* Stock research dashboard */
+.stock-section{margin-top:28px;scroll-margin-top:18px}
+.stock-hero{display:grid;grid-template-columns:1.1fr 2fr;gap:16px;background:linear-gradient(130deg,#fffaf3,#f1dfca);border:1px solid #e4c9ac;border-radius:18px;padding:20px;box-shadow:0 8px 22px #70433212}
+.stock-intro h3{font-size:20px;margin:7px 0 6px;color:#583629}
+.stock-intro p{font-size:12px;line-height:2;color:#866a5a;margin:0}
+.stock-tag{display:inline-flex;padding:5px 10px;border-radius:30px;background:#ead7bd;color:#69432d;font-size:11px;font-weight:800}
+.stock-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stock-kpi{background:#fffdf9;border:1px solid #ead8c5;border-radius:13px;padding:13px 12px;min-width:0;box-shadow:0 3px 10px #6d463015}
+.stock-kpi small{display:block;color:#927563;font-size:10px;margin-bottom:8px}
+.stock-kpi strong{display:block;color:#53352a;font-size:18px;font-weight:900;direction:ltr;text-align:right;white-space:nowrap}
+.stock-kpi em{display:block;color:#977c69;font-size:10px;font-style:normal;margin-top:5px}
+.stock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+.stock-panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.stock-panel h3{font-size:14px;margin:0 0 12px;color:#5b392d}
+.stock-panel .sub{font-size:10px;color:var(--muted);font-weight:400}
+.stock-table-wrap{overflow-x:auto}
+.stock-table{width:100%;border-collapse:collapse;min-width:530px;font-size:11px}
+.stock-table th{background:#f0e1d1;color:#6f4c3a;text-align:right;padding:10px 8px;white-space:nowrap}
+.stock-table td{padding:9px 8px;border-bottom:1px solid #eee1d5;white-space:nowrap}
+.stock-table tr:last-child td{border-bottom:0}
+.stock-table .highlight-row{background:#f8eee4;font-weight:800}
+.stock-pill{display:inline-flex;padding:4px 8px;border-radius:7px;background:#f1e1ce;color:#65412e;font-size:10px;font-weight:800}
+.stock-ratio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stock-ratio{padding:11px;background:#f8efe6;border:1px solid #ecddce;border-radius:11px}
+.stock-ratio small{display:block;color:#927766;font-size:10px;margin-bottom:6px}
+.stock-ratio strong{font-size:16px;color:#53372b}
+.stock-ratio p{margin:5px 0 0;color:#866d5d;font-size:10px;line-height:1.8}
+.stock-note{border:1px solid #e8d6c4;background:#fff8ef;padding:12px 14px;border-radius:12px;color:#785d4e;font-size:11px;line-height:2;margin-top:12px}
+.stock-bullets{margin:0;padding:0 18px 0 0;color:#725847;font-size:11px;line-height:2.1}
+.stock-bullets li{margin:2px 0}
+.stock-bullets.risk li::marker{color:#b06b4d}
+.stock-valuation{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.stock-slider{width:100%;accent-color:#9b6743;margin:12px 0}
+.stock-fair-value{font-size:25px;font-weight:900;color:#704630;direction:ltr;text-align:right}
+.stock-gap{font-size:12px;font-weight:800;margin-top:6px}
+.stock-sources{display:flex;flex-wrap:wrap;gap:8px}
+.stock-sources a{color:#81563c;text-decoration:none;background:#f3e7d9;border:1px solid #e6d3bf;border-radius:8px;padding:7px 10px;font-size:10px}
+.stock-sources a:hover{background:#ead8c2}
+.watchlist-form{display:flex;gap:8px;margin-top:12px}
+.watchlist-form input{min-width:0;flex:1;border:1px solid #ddc5b0;border-radius:9px;background:#fffaf5;padding:10px;color:#543a2e;font:inherit}
+.watchlist-form button,.stock-copy-btn{border:0;border-radius:9px;background:linear-gradient(140deg,#98644b,#714331);color:#fff8f0;padding:9px 13px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.watchlist-items{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.watchlist-item{display:flex;align-items:center;gap:8px;border:1px solid #e7d2bd;background:#fff8ef;padding:6px 9px;border-radius:9px;font-size:11px}
+.watchlist-item small{color:#977d6c;font-size:9px}
+.stock-watchlist-foot{font-size:10px;color:#947a69;line-height:1.9;margin-top:9px}
+.stock-head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+@media(max-width:1050px){.stock-hero{grid-template-columns:1fr}.stock-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.stock-grid,.stock-valuation{grid-template-columns:1fr}.stock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-kpi strong{font-size:16px}}
+@media(max-width:430px){.stock-hero{padding:14px}.stock-kpi{padding:10px}.stock-kpi strong{font-size:14px}.watchlist-form{flex-wrap:wrap}.watchlist-form button{width:100%}}
+
 </style></head>
 <body><div class="layout">
 <aside class="sidebar">
  <div class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 34 18 22l7 6L39 11" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 11h10v10" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round"/><path d="M8 39h32" stroke="#f4d7ad" stroke-width="3" stroke-linecap="round"/></svg></div><div><strong>MARKET VIEW</strong><small>داشبورد تحلیل بازار</small></div></div>
- <div class="nav"><div class="nav-title">نمای کلی</div><a class="active" href="#overview"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>داشبورد بازار</a><a href="#analysis"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18 9 12l4 3 8-9"/><path d="M15 6h6v6"/></svg></span>تحلیل و نمودارها</a><a href="#coins"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M9 12h6M12 9v6"/></svg></span>حباب سکه</a></div>
+ <div class="nav"><div class="nav-title">نمای کلی</div><a class="active" href="#overview"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>داشبورد بازار</a><a href="#analysis"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18 9 12l4 3 8-9"/><path d="M15 6h6v6"/></svg></span>تحلیل و نمودارها</a><a href="#coins"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M9 12h6M12 9v6"/></svg></span>حباب سکه</a><a href="#stocks"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 16l4-5 4 2 6-8"/><path d="M15 5h4v4"/></svg></span>تحلیل سهام</a></div>
  <div class="side-note"><b>داده‌های زنده بازار</b>قیمت‌ها از API اختصاصی داشبورد دریافت می‌شوند و هر ۱۵ دقیقه به‌روزرسانی خواهند شد.</div>
 </aside>
 <main id="overview">
@@ -74,6 +125,101 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff8f1 0%,transparent 36%),va
  </section>
  <div class="section-head" id="coins"><h2>وضعیت بازار سکه</h2><span>ارزش فلز، قیمت بازار و حباب محاسباتی</span></div>
  <section class="panel table-panel"><div class="panel-title"><h3>تحلیل حباب انواع سکه</h3><small>واحد تمام قیمت‌ها: ریال</small></div><div class="table-wrap"><table><thead><tr><th>دارایی</th><th>قیمت بازار</th><th>ارزش ذاتی تقریبی</th><th>حباب (ریال)</th><th>حباب (%)</th><th>وضعیت</th></tr></thead><tbody id="coinRows"><tr><td colspan="6" class="empty">در انتظار داده‌ها...</td></tr></tbody></table></div></section>
+
+ <div class="section-head stock-section" id="stocks"><h2>تحلیل بنیادی سهام</h2><span>پرونده تحلیلی و ارزش‌گذاری نمادهای منتخب</span></div>
+ <section class="stock-hero">
+  <div class="stock-intro"><span class="stock-tag">پرونده فعال · نماد افق</span><h3>فروشگاه‌های زنجیره‌ای افق کوروش</h3><p>تحلیل بنیادی بر پایه صورت‌های مالی میان‌دوره‌ای، گزارش فعالیت ماهانه، تابلو معاملات و سناریوهای ارزش‌گذاری. آخرین داده‌های تابلو قابل بازیابی: ۲۶ آذر ۱۴۰۵.</p><div class="stock-sources" style="margin-top:12px"><a href="https://www.tsetmc.com/instInfo/49502666250908008" target="_blank" rel="noopener">تابلوی TSETMC</a><a href="https://codal.ir/ReportList.aspx?search&Symbol=%D8%A7%D9%81%D9%82&LetterType=6&PageNumber=1" target="_blank" rel="noopener">افشاهای کدال</a></div></div>
+  <div class="stock-kpis">
+   <div class="stock-kpi"><small>قیمت پایانی</small><strong id="stockClose">۱۲۴٬۸۰۰</strong><em id="stockCloseToman">۱۲٬۴۸۰ تومان</em></div>
+   <div class="stock-kpi"><small>ارزش بازار</small><strong id="stockMarketCap">۳۷۴٫۴ همت</strong><em>سرمایه: ۳۰ میلیارد سهم</em></div>
+   <div class="stock-kpi"><small>EPS دوازده‌ماهه</small><strong id="stockEps">۷٬۰۰۱ ریال</strong><em>آخرین داده قابل بازیابی</em></div>
+   <div class="stock-kpi"><small>P/E تابلو</small><strong id="stockPe">۱۷٫۸</strong><em id="stockPb">P/B: ۲۰٫۲۱</em></div>
+  </div>
+ </section>
+ <div class="stock-grid">
+  <section class="stock-panel">
+   <div class="stock-head-row"><h3>عملکرد فصلی</h3><span class="stock-pill">مبالغ: همت</span></div>
+   <div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>دوره</th><th>فروش</th><th>سود ناخالص</th><th>سود عملیاتی</th><th>سود خالص</th><th>EPS</th></tr></thead><tbody id="stockQuarterRows"><tr><td colspan="6">در حال بارگذاری...</td></tr></tbody></table></div>
+   <div class="stock-note">در تابستان ۱۴۰۵ سود خالص فصلی نسبت به بهار افزایش داشته و حاشیه سود خالص نیز بهتر شده است. ارقام فصلی از داده‌های صورت‌های مالی بازسازی‌شده‌اند؛ مبنای مقایسه با رقم تلفیقی شش‌ماهه در بخش منابع مشخص شده است.</div>
+  </section>
+  <section class="stock-panel">
+   <h3>مقایسه شش‌ماهه سال ۱۴۰۵ با ۱۴۰۴</h3>
+   <div class="stock-ratio-grid">
+    <div class="stock-ratio"><small>رشد درآمد عملیاتی</small><strong>۱۳۷٫۴٪</strong><p>فروش ۱۹۸٫۶ همت در برابر ۸۳٫۷ همت</p></div>
+    <div class="stock-ratio"><small>رشد سود ناخالص</small><strong>۱۳۶٫۳٪</strong><p>۳۳٫۶ همت در برابر ۱۴٫۲ همت</p></div>
+    <div class="stock-ratio"><small>رشد سود عملیاتی</small><strong>۱۹۰٫۷٪</strong><p>۱۱٫۰ همت در برابر ۳٫۸ همت</p></div>
+    <div class="stock-ratio"><small>رشد سود خالص تلفیقی</small><strong>۲۱۶٫۴٪</strong><p>۱۱٫۷ همت در برابر ۳٫۷ همت</p></div>
+   </div>
+   <div class="stock-note">EPS شش‌ماهه: ۳٬۹۰۴ ریال تلفیقی حسابرسی‌شده؛ EPS شرکت اصلی در گزارش حسابرسی‌نشده ۳٬۸۳۴ ریال است. این دو رقم عمداً با هم ادغام نشده‌اند.</div>
+  </section>
+  <section class="stock-panel">
+   <h3>کیفیت سود و جریان نقد</h3>
+   <div class="stock-ratio-grid">
+    <div class="stock-ratio"><small>جریان نقد عملیاتی</small><strong>۲۵٫۷ همت</strong><p>در برابر سود خالص تلفیقی ۱۱٫۷ همت</p></div>
+    <div class="stock-ratio"><small>جریان نقد آزاد تقریبی</small><strong>۲۲٫۴ همت</strong><p>پس از مخارج خالص خرید دارایی ثابت</p></div>
+    <div class="stock-ratio"><small>نسبت تبدیل سود به نقد</small><strong>۲٫۱۹ برابر</strong><p>جریان نقد عملیاتی تقسیم بر سود خالص</p></div>
+    <div class="stock-ratio"><small>حاشیه سود خالص شش‌ماهه</small><strong>۵٫۹٪</strong><p>در برابر حدود ۴٫۴٪ در دوره مشابه</p></div>
+   </div>
+   <div class="stock-note">جریان نقد عملیاتی قوی‌تر از سود حسابداری است؛ با این حال، جریان سرمایه‌گذاری خروج نقد قابل‌توجهی داشته که بخشی از آن به خرید سرمایه‌گذاری‌های کوتاه‌مدت و بلندمدت مربوط است.</div>
+  </section>
+  <section class="stock-panel">
+   <h3>ترازنامه و نقدینگی</h3>
+   <div class="stock-ratio-grid">
+    <div class="stock-ratio"><small>جمع دارایی‌ها</small><strong>۱۱۴٫۰ همت</strong><p>پایان شهریور ۱۴۰۵</p></div>
+    <div class="stock-ratio"><small>حقوق مالکانه</small><strong>۱۸٫۷ همت</strong><p>حدود ۱۶٫۴٪ دارایی‌ها</p></div>
+    <div class="stock-ratio"><small>نسبت جاری</small><strong>۰٫۷۹</strong><p>دارایی جاری ۷۳٫۷ در برابر بدهی جاری ۹۲٫۹ همت</p></div>
+    <div class="stock-ratio"><small>نسبت کل بدهی به دارایی</small><strong>۸۳٫۶٪</strong><p>بدهی‌ها ۹۵٫۳ همت</p></div>
+   </div>
+   <div class="stock-note">سرمایه در گردش حدود ۱۹٫۲ همت منفی است. در خرده‌فروشی، اعتبار تأمین‌کنندگان می‌تواند بخشی از مدل عملیاتی باشد؛ بااین‌حال، سررسید بدهی‌ها و توان پرداخت کوتاه‌مدت باید پیگیری شود.</div>
+  </section>
+ </div>
+ <div class="stock-valuation" style="margin-top:15px">
+  <section class="stock-panel">
+   <h3>ارزش‌گذاری سناریویی با P/E</h3>
+   <p class="sub">EPS دوازده‌ماهه مبنا: ۷٬۰۰۱ ریال · ضریب P/E را تغییر بده تا ارزش برآوردی هر سهم محاسبه شود.</p>
+   <div class="stock-ratio-grid">
+    <div class="stock-ratio"><small>سناریوی محافظه‌کارانه · P/E ۱۲</small><strong>۸۴٬۰۱۲ ریال</strong><p>حد پایین مدل</p></div>
+    <div class="stock-ratio"><small>سناریوی خوش‌بینانه · P/E ۱۶</small><strong>۱۱۲٬۰۱۶ ریال</strong><p>حد بالای مدل پایه</p></div>
+   </div>
+   <label for="stockPeSlider" style="display:block;margin-top:16px;font-size:11px;color:#795b48">ضریب P/E سناریو: <b id="stockPeChosen">۱۴</b></label>
+   <input class="stock-slider" id="stockPeSlider" type="range" min="8" max="22" step="0.5" value="14"/>
+   <div class="stock-fair-value" id="stockFairValue">۹۸٬۰۱۴ ریال</div>
+   <div class="stock-gap" id="stockValuationGap">حدود ۲۱٫۵٪ پایین‌تر از قیمت پایانی</div>
+   <div class="stock-note">این برآورد، ارزش‌گذاری سادهٔ سودمحور است؛ ضرایب P/E فرض مدل‌اند و هنوز با میانگین شرکت‌های هم‌گروه تعدیل نشده‌اند. به‌دلیل تورم بالا، تغییر نرخ سرمایه در گردش و سرمایه‌گذاری‌ها، در این مرحله آن را DCF یا ارزش ذاتی قطعی معرفی نمی‌کنیم.</div>
+  </section>
+  <section class="stock-panel">
+   <h3>مقایسه با ارزش‌گذاری بیرونی</h3>
+   <div class="stock-ratio-grid">
+    <div class="stock-ratio"><small>میانه ارزش منصفانه گزارش‌شده</small><strong>۵۲٬۰۹۰ ریال</strong><p>راوی‌ایندکس · پنج روش ارزش‌گذاری</p></div>
+    <div class="stock-ratio"><small>دامنه برآورد بیرونی</small><strong>۳۳٬۷۸۷ تا ۱۳۱٬۲۹۶</strong><p>ریال به‌ازای هر سهم</p></div>
+   </div>
+   <div class="stock-note">این روش، میانه صنعت را در چند نسبت ارزش‌گذاری به‌کار می‌گیرد و سود ۱۲ ماه آینده را برابر سود ۱۲ ماه گذشته فرض می‌کند. بنابراین ممکن است رشد اخیر افق را کامل منعکس نکند؛ صرفاً یک معیار مقایسه‌ای مستقل است.</div>
+   <div class="stock-sources" style="margin-top:11px"><a href="https://ravindex.com/fundamentals/analysis/%D8%A7%D9%81%D9%82" target="_blank" rel="noopener">جزئیات ارزش‌گذاری راوی‌ایندکس</a></div>
+  </section>
+ </div>
+ <div class="stock-grid">
+  <section class="stock-panel">
+   <h3>جمع‌بندی بنیادی</h3>
+   <b style="font-size:11px;color:#397a62">نقاط قوت</b><ul class="stock-bullets" id="stockStrengths"><li>رشد فروش و سودآوری</li></ul>
+   <b style="display:block;margin-top:12px;font-size:11px;color:#a65a48">ریسک‌ها و موارد پیگیری</b><ul class="stock-bullets risk" id="stockRisks"><li>ساختار بدهی و سرمایه در گردش</li></ul>
+  </section>
+  <section class="stock-panel">
+   <h3>گزارش ماهانه و منابع</h3>
+   <div class="stock-ratio-grid">
+    <div class="stock-ratio"><small>فروش تجمعی هشت‌ماهه تا آبان</small><strong>۲۸۹٫۷ همت</strong><p>رشد سالانه ۱۵۰٫۴٪</p></div>
+    <div class="stock-ratio"><small>فروش آبان</small><strong>۴۷٫۲ همت</strong><p>رشد نسبت به آبان سال قبل ۱۹۲٫۱٪</p></div>
+   </div>
+   <div class="stock-sources" style="margin-top:12px" id="stockSources"></div>
+  </section>
+ </div>
+ <section class="stock-panel" style="margin-top:15px">
+  <div class="stock-head-row"><h3>فهرست پیگیری نمادهای من</h3><button class="stock-copy-btn" id="copyStockWatchlist">کپی فهرست</button></div>
+  <div class="watchlist-form"><input id="stockSymbolInput" type="text" maxlength="24" placeholder="نماد بعدی را وارد کن؛ مثلاً فملی یا شپنا"/><button id="addStockSymbol">ثبت در فهرست</button></div>
+  <div class="watchlist-items" id="stockWatchlistItems"><span class="watchlist-item">افق <small>تحلیل‌شده</small></span></div>
+  <div class="stock-watchlist-foot">ثبت نماد جدید، آن را در فهرست پیگیری همین مرورگر ذخیره می‌کند. برای افزودن تحلیل بنیادی کامل به داشبورد، نماد را در گفتگو اعلام کن تا گزارش‌های کدال، تابلو و ارزش‌گذاری آن بررسی و در انتشار بعدی اضافه شود.</div>
+ </section>
+ <div class="stock-note">واحد ارقام صورت‌های مالی در این بخش «همت» است. سود شرکت اصلی و سود تلفیقی جداگانه گزارش شده‌اند. قیمت تابلو آخرین دادهٔ قابل بازیابی است و در زمان تعطیلی بازار ثابت می‌ماند. این بخش ابزار تحلیلی/اطلاع‌رسانی است و توصیهٔ خرید یا فروش نیست.</div>
+
  <section class="source-box"><strong>منبع و روش محاسبه</strong><br>قیمت‌های بازار از <a href="https://nerkhara.com/en/" target="_blank" rel="noopener">NerkhAra</a> دریافت می‌شوند. ارزش ذاتی سکه به‌صورت تخمینی از قیمت طلای ۱۸ عیار و وزن استاندارد طلای هر قطعه محاسبه می‌شود؛ هزینه ضرب، مالیات، اختلاف عیار و سایر هزینه‌ها در آن لحاظ نشده است. حباب برابر اختلاف قیمت بازار و ارزش ذاتی تخمینی است.</section>
  <div class="footer">واحد قیمت‌های داخلی: ریال · انس جهانی: دلار به‌ازای اونس تروا · بازه به‌روزرسانی خودکار صفحه: ۱۵ دقیقه. این داشبورد ابزار اطلاع‌رسانی است و قیمت‌ها ممکن است با بازار لحظه‌ای اختلاف داشته باشند.</div>
 </main></div>
@@ -216,4 +362,54 @@ async function loadData(){
 }
 document.querySelector("#refresh").addEventListener("click",loadData);
 loadData();setInterval(loadData,15*60*1000);
+
+async function loadStockResearch(){
+ try{
+  const response=await fetch('./stock-data.json?update=20261218',{cache:'no-store'});
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  const d=await response.json();
+  const fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(n);
+  document.querySelector('#stockClose').textContent=money(d.quote.closeRial);
+  document.querySelector('#stockCloseToman').textContent=fmt(d.quote.closeRial/10)+' تومان';
+  document.querySelector('#stockMarketCap').textContent=fmt(d.quote.marketCapHemmat)+' همت';
+  document.querySelector('#stockEps').textContent=money(d.quote.epsTtmRial)+' ریال';
+  document.querySelector('#stockPe').textContent=fmt(d.quote.peTtm);
+  document.querySelector('#stockPb').textContent='P/B: '+fmt(d.quote.pb);
+  const qRows=d.quarters.map((q,i)=>'<tr class="'+(i>=2?'highlight-row':'')+'"><td>'+q.period+'</td><td>'+fmt(q.salesHemmat)+'</td><td>'+fmt(q.grossHemmat)+'</td><td>'+fmt(q.operatingHemmat)+'</td><td>'+fmt(q.netHemmat)+'</td><td>'+money(q.epsRial)+'</td></tr>').join('');
+  document.querySelector('#stockQuarterRows').innerHTML=qRows;
+  document.querySelector('#stockStrengths').innerHTML=d.strengths.map(x=>'<li>'+x+'</li>').join('');
+  document.querySelector('#stockRisks').innerHTML=d.risks.map(x=>'<li>'+x+'</li>').join('');
+  document.querySelector('#stockSources').innerHTML=d.sources.map(s=>'<a href="'+s.url+'" target="_blank" rel="noopener">'+s.label+'</a>').join('');
+  const slider=document.querySelector('#stockPeSlider');
+  const updateFair=()=>{
+   const pe=Number(slider.value), value=d.valuation.epsTtmRial*pe, gap=(value/d.quote.closeRial-1)*100;
+   document.querySelector('#stockPeChosen').textContent=fmt(pe);
+   document.querySelector('#stockFairValue').textContent=money(value)+' ریال';
+   const el=document.querySelector('#stockValuationGap');
+   el.textContent=(gap<0?'حدود '+fmt(Math.abs(gap))+'٪ پایین‌تر از قیمت پایانی':'حدود '+fmt(gap)+'٪ بالاتر از قیمت پایانی');
+   el.style.color=gap<0?'#a45a49':'#397a62';
+  };
+  slider.addEventListener('input',updateFair); updateFair();
+ }catch(e){document.querySelector('#stockQuarterRows').innerHTML='<tr><td colspan="6">بارگذاری داده تحلیل سهام با خطا مواجه شد.</td></tr>';console.error('stock research data',e)}
+}
+function setupStockWatchlist(){
+ const key='marketViewStockWatchlistV1';
+ const input=document.querySelector('#stockSymbolInput'), list=document.querySelector('#stockWatchlistItems');
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
+ const draw=()=>{const items=read();list.innerHTML='<span class="watchlist-item">افق <small>تحلیل‌شده</small></span>'+items.map(x=>'<span class="watchlist-item">'+x+' <small>در انتظار تحلیل</small></span>').join('')};
+ document.querySelector('#addStockSymbol').addEventListener('click',()=>{
+  const v=(input.value||'').trim().replace(/[^\u0600-\u06FF\w]/g,'');
+  if(!v)return;
+  if(v!=='افق'){const a=read();if(!a.includes(v)){a.push(v);localStorage.setItem(key,JSON.stringify(a))}}
+  input.value='';draw();
+ });
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('#addStockSymbol').click()});
+ document.querySelector('#copyStockWatchlist').addEventListener('click',()=>{
+  const text=['افق',...read()].join('، ');
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>{document.querySelector('#copyStockWatchlist').textContent='کپی شد'}).catch(()=>{})}
+ });
+ draw();
+}
+loadStockResearch();setupStockWatchlist();
+
 </script></body></html>
