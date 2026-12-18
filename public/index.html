@@ -328,7 +328,6 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
 <body><div class="layout">
 <aside class="sidebar">
  <div class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 34 18 22l7 6L39 11" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 11h10v10" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round"/><path d="M8 39h32" stroke="#f4d7ad" stroke-width="3" stroke-linecap="round"/></svg></div><div><strong>MARKET VIEW</strong><small>داشبورد تحلیل بازار</small></div></div>
- <div class="nav"><div class="nav-title">نمای کلی</div><a class="active" data-nav="home" href="./"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>داشبورد بازار</a><a data-nav="charts" href="?page=charts"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18 9 12l4 3 8-9"/><path d="M15 6h6v6"/></svg></span>نمودارها</a><a data-nav="coins" href="./#coins"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M9 12h6M12 9v6"/></svg></span>حباب سکه</a><a data-nav="stocks" href="?page=stocks"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 16l4-5 4 2 6-8"/><path d="M15 5h4v4"/></svg></span>تحلیل سهام</a></div>
  <div class="side-note"><b>داده‌های زنده بازار</b>قیمت‌ها مستقیماً از خوراک عمومی NerkhAra دریافت می‌شوند و هر ۱۵ دقیقه به‌روزرسانی خواهند شد.</div>
 </aside>
 <main id="overview">
@@ -481,7 +480,6 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
 <nav class="mobile-bottom-nav" aria-label="ناوبری داشبورد">
  <a class="active" data-nav="home" href="./"><span>⌂</span><small>بازار</small></a>
  <a data-nav="charts" href="?page=charts"><span>▥</span><small>نمودار</small></a>
- <a data-nav="coins" href="./#coins"><span>◉</span><small>حباب سکه</small></a>
  <a data-nav="stocks" href="?page=stocks"><span>▤</span><small>سهام</small></a>
 </nav>
 <script>
@@ -587,6 +585,11 @@ function formatAssetValue(value,id){
  if(value===null||value===undefined||!Number.isFinite(Number(value)))return "—";
  return id==="xau"?dec.format(Number(value)):money(value);
 }
+function formatChartAxisValue(value,id){
+ if(!Number.isFinite(Number(value)))return "—";
+ if(id==="xau")return dec.format(Number(value));
+ return new Intl.NumberFormat("fa-IR",{maximumFractionDigits:1,minimumFractionDigits:0}).format(Number(value)/1000000);
+}
 function formatAssetDate(date){
  if(!date)return "—";
  const d=new Date(date+"T00:00:00Z");
@@ -634,14 +637,14 @@ function drawAssetChart(period){
  const first=subset[0],last=subset[subset.length-1];
  const span=Math.floor((Date.parse(last.date+"T00:00:00Z")-Date.parse(first.date+"T00:00:00Z"))/86400000)+1,incomplete=span<days*.8;
  const values=subset.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.12||Math.max(Math.abs(max)*.01,1);
- const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=900,H=330,L=92,R=24,T=22,B=52,iw=W-L-R,ih=H-T-B;
+ const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=900,H=350,L=112,R=24,T=28,B=58,iw=W-L-R,ih=H-T-B;
  const x=i=>L+(i/(subset.length-1))*iw,y=v=>T+((hi-v)/range)*ih;
  const path=subset.map((p,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+y(p.value).toFixed(2)).join(" ");
  const area=path+" L "+x(subset.length-1)+" "+(H-B)+" L "+L+" "+(H-B)+" Z";
- const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" fill="#58717A" font-size="12">'+formatAssetValue(v,routeAsset)+'</text>'}).join("");
+ const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" fill="#58717A" font-size="15" font-weight="600">'+formatChartAxisValue(v,routeAsset)+'</text>'}).join("");
  const idx=[...new Set([0,Math.floor((subset.length-1)/4),Math.floor((subset.length-1)/2),Math.floor(3*(subset.length-1)/4),subset.length-1])];
- const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#58717A" font-size="12">'+formatAssetDate(subset[i].date)+'</text>').join("");
- el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تاریخی '+meta[routeAsset].label+'" style="width:100%;height:100%;font-family:Tahoma,sans-serif"><defs><linearGradient id="assetAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4E8D9C" stop-opacity=".28"/><stop offset="100%" stop-color="#85C79A" stop-opacity=".04"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#assetAreaFill)"/><path d="'+path+'" fill="none" stroke="#4E8D9C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458"/>'+labels+'</svg>';
+ const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#58717A" font-size="14" font-weight="600">'+formatAssetDate(subset[i].date)+'</text>').join("");
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تاریخی '+meta[routeAsset].label+'" style="width:100%;height:100%;font-family:Tahoma,sans-serif"><text x="'+(W-R)+'" y="16" text-anchor="end" fill="#58717A" font-size="13" font-weight="700">'+(routeAsset==="xau"?"مقیاس قیمت: دلار":"مقیاس قیمت: میلیون ریال")+'</text><defs><linearGradient id="assetAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4E8D9C" stop-opacity=".28"/><stop offset="100%" stop-color="#85C79A" stop-opacity=".04"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#assetAreaFill)"/><path d="'+path+'" fill="none" stroke="#4E8D9C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458"/>'+labels+'</svg>';
  document.querySelector("#assetHistoryStatus").textContent=(incomplete?'داده کامل این بازه در منبع موجود نیست؛ نمودار فقط '+span+' روز تاریخچه موجود را نمایش می‌دهد. ':'')+"بازه نمودار: "+formatAssetDate(first.date)+" تا "+formatAssetDate(last.date)+" · "+subset.length+" نقطه روزانه. آخرین تاریخ تاریخچه: "+formatAssetDate(assetHistory.last||last.date)+".";
 }
 async function loadAssetDetail(id){
