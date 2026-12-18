@@ -645,13 +645,13 @@ function drawAssetChart(period){
  const first=subset[0],last=subset[subset.length-1];
  const span=Math.floor((Date.parse(last.date+"T00:00:00Z")-Date.parse(first.date+"T00:00:00Z"))/86400000)+1,incomplete=span<days*.8;
  const values=subset.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.12||Math.max(Math.abs(max)*.01,1);
- const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=900,H=350,L=178,R=24,T=28,B=58,iw=W-L-R,ih=H-T-B;
+ const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=900,H=350,L=210,R=24,T=34,B=64,iw=W-L-R,ih=H-T-B;
  const x=i=>L+(i/(subset.length-1))*iw,y=v=>T+((hi-v)/range)*ih;
  const path=subset.map((p,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+y(p.value).toFixed(2)).join(" ");
  const area=path+" L "+x(subset.length-1)+" "+(H-B)+" L "+L+" "+(H-B)+" Z";
- const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" fill="#49342B" font-size="17" font-weight="800">'+formatChartAxisValue(v,routeAsset)+'</text>'}).join("");
+ const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" fill="#35231D" font-size="26" font-weight="900">'+formatChartAxisValue(v,routeAsset)+'</text>'}).join("");
  const idx=[...new Set([0,Math.floor((subset.length-1)/4),Math.floor((subset.length-1)/2),Math.floor(3*(subset.length-1)/4),subset.length-1])];
- const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#49342B" font-size="16" font-weight="800">'+formatAssetDate(subset[i].date)+'</text>').join("");
+ const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#35231D" font-size="22" font-weight="900">'+formatAssetDate(subset[i].date)+'</text>').join("");
  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تاریخی '+meta[routeAsset].label+'" style="width:100%;height:100%;font-family:Tahoma,sans-serif"><text x="'+(W-R)+'" y="16" text-anchor="end" fill="#58717A" font-size="13" font-weight="700">'+(routeAsset==="xau"?"قیمت به دلار":"قیمت به ریال")+'</text><defs><linearGradient id="assetAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4E8D9C" stop-opacity=".28"/><stop offset="100%" stop-color="#85C79A" stop-opacity=".04"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#assetAreaFill)"/><path d="'+path+'" fill="none" stroke="#4E8D9C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458"/>'+labels+'</svg>';
  document.querySelector("#assetHistoryStatus").textContent=(incomplete?'داده کامل این بازه در منبع موجود نیست؛ نمودار فقط '+span+' روز تاریخچه موجود را نمایش می‌دهد. ':'')+"بازه نمودار: "+formatAssetDate(first.date)+" تا "+formatAssetDate(last.date)+" · "+subset.length+" نقطه روزانه. آخرین تاریخ تاریخچه: "+formatAssetDate(assetHistory.last||last.date)+".";
 }
