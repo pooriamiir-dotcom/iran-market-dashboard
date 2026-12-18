@@ -279,6 +279,10 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
 .directory-change{font-size:9px}
 .directory-arrow{color:#4E8D9C;font-size:20px}
 .page-actions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin:0 0 14px}
+.page-actions .icon-action{width:44px;height:44px;min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(145deg,#fffdf9,#f2e3d5);border:1px solid #dfc5ae;box-shadow:0 3px 9px #70433218;color:#704638}
+.page-actions .icon-action svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.page-actions .icon-action:hover{background:#f5e6d8;border-color:#c99a78;transform:translateY(-1px)}
+
 .asset-detail-panel{padding:20px}
 .asset-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:2px 2px 18px;border-bottom:1px solid #DCE8E3}
 .asset-kicker{font-size:10px;color:#4E8D9C;font-weight:800}
@@ -353,8 +357,12 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
 
  <div id="assetPage" class="route-page" hidden>
   <div class="page-actions">
-   <a class="btn" id="assetBackHome" href="./">← بازگشت به خانه</a>
-   <a class="btn" id="assetBackCharts" href="?page=charts">فهرست نمودارها</a>
+   <a class="btn icon-action" id="assetBackHome" href="./" aria-label="بازگشت به خانه" title="بازگشت به خانه">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-7h5v7"/></svg>
+   </a>
+   <a class="btn icon-action" id="assetBackCharts" href="?page=charts" aria-label="فهرست نمودارها" title="فهرست نمودارها">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>
+   </a>
   </div>
   <section class="panel asset-detail-panel">
    <div class="asset-detail-head">
@@ -588,8 +596,7 @@ function formatAssetValue(value,id){
 }
 function formatChartAxisValue(value,id){
  if(!Number.isFinite(Number(value)))return "—";
- if(id==="xau")return dec.format(Number(value));
- return new Intl.NumberFormat("fa-IR",{maximumFractionDigits:1,minimumFractionDigits:0}).format(Number(value)/1000000);
+ return dec.format(Number(value));
 }
 function formatAssetDate(date){
  if(!date)return "—";
@@ -638,14 +645,14 @@ function drawAssetChart(period){
  const first=subset[0],last=subset[subset.length-1];
  const span=Math.floor((Date.parse(last.date+"T00:00:00Z")-Date.parse(first.date+"T00:00:00Z"))/86400000)+1,incomplete=span<days*.8;
  const values=subset.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.12||Math.max(Math.abs(max)*.01,1);
- const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=900,H=350,L=112,R=24,T=28,B=58,iw=W-L-R,ih=H-T-B;
+ const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=900,H=350,L=178,R=24,T=28,B=58,iw=W-L-R,ih=H-T-B;
  const x=i=>L+(i/(subset.length-1))*iw,y=v=>T+((hi-v)/range)*ih;
  const path=subset.map((p,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+y(p.value).toFixed(2)).join(" ");
  const area=path+" L "+x(subset.length-1)+" "+(H-B)+" L "+L+" "+(H-B)+" Z";
- const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" fill="#58717A" font-size="15" font-weight="600">'+formatChartAxisValue(v,routeAsset)+'</text>'}).join("");
+ const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" fill="#49342B" font-size="17" font-weight="800">'+formatChartAxisValue(v,routeAsset)+'</text>'}).join("");
  const idx=[...new Set([0,Math.floor((subset.length-1)/4),Math.floor((subset.length-1)/2),Math.floor(3*(subset.length-1)/4),subset.length-1])];
- const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#58717A" font-size="14" font-weight="600">'+formatAssetDate(subset[i].date)+'</text>').join("");
- el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تاریخی '+meta[routeAsset].label+'" style="width:100%;height:100%;font-family:Tahoma,sans-serif"><text x="'+(W-R)+'" y="16" text-anchor="end" fill="#58717A" font-size="13" font-weight="700">'+(routeAsset==="xau"?"مقیاس قیمت: دلار":"مقیاس قیمت: میلیون ریال")+'</text><defs><linearGradient id="assetAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4E8D9C" stop-opacity=".28"/><stop offset="100%" stop-color="#85C79A" stop-opacity=".04"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#assetAreaFill)"/><path d="'+path+'" fill="none" stroke="#4E8D9C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458"/>'+labels+'</svg>';
+ const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#49342B" font-size="16" font-weight="800">'+formatAssetDate(subset[i].date)+'</text>').join("");
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تاریخی '+meta[routeAsset].label+'" style="width:100%;height:100%;font-family:Tahoma,sans-serif"><text x="'+(W-R)+'" y="16" text-anchor="end" fill="#58717A" font-size="13" font-weight="700">'+(routeAsset==="xau"?"قیمت به دلار":"قیمت به ریال")+'</text><defs><linearGradient id="assetAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4E8D9C" stop-opacity=".28"/><stop offset="100%" stop-color="#85C79A" stop-opacity=".04"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#assetAreaFill)"/><path d="'+path+'" fill="none" stroke="#4E8D9C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458"/>'+labels+'</svg>';
  document.querySelector("#assetHistoryStatus").textContent=(incomplete?'داده کامل این بازه در منبع موجود نیست؛ نمودار فقط '+span+' روز تاریخچه موجود را نمایش می‌دهد. ':'')+"بازه نمودار: "+formatAssetDate(first.date)+" تا "+formatAssetDate(last.date)+" · "+subset.length+" نقطه روزانه. آخرین تاریخ تاریخچه: "+formatAssetDate(assetHistory.last||last.date)+".";
 }
 async function loadAssetDetail(id){
