@@ -175,7 +175,7 @@ html.mobile-view .mobile-bottom-nav a.active{background:#f2e3d5;color:#6c3f2e;fo
 <aside class="sidebar">
  <div class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 34 18 22l7 6L39 11" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 11h10v10" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round"/><path d="M8 39h32" stroke="#f4d7ad" stroke-width="3" stroke-linecap="round"/></svg></div><div><strong>MARKET VIEW</strong><small>داشبورد تحلیل بازار</small></div></div>
  <div class="nav"><div class="nav-title">نمای کلی</div><a class="active" href="#overview"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>داشبورد بازار</a><a href="#analysis"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18 9 12l4 3 8-9"/><path d="M15 6h6v6"/></svg></span>تحلیل و نمودارها</a><a href="#coins"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M9 12h6M12 9v6"/></svg></span>حباب سکه</a><a href="#stocks"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 16l4-5 4 2 6-8"/><path d="M15 5h4v4"/></svg></span>تحلیل سهام</a></div>
- <div class="side-note"><b>داده‌های زنده بازار</b>قیمت‌ها از API اختصاصی داشبورد دریافت می‌شوند و هر ۱۵ دقیقه به‌روزرسانی خواهند شد.</div>
+ <div class="side-note"><b>داده‌های زنده بازار</b>قیمت‌ها مستقیماً از خوراک عمومی NerkhAra دریافت می‌شوند و هر ۱۵ دقیقه به‌روزرسانی خواهند شد.</div>
 </aside>
 <main id="overview">
  <header class="topbar"><div class="heading"><h1>داشبورد بازار طلا و ارز</h1><p>نمای کلی بازار ایران · پایش قیمت‌ها و تحلیل حباب سکه</p></div><div class="top-actions"><a class="btn" id="viewModeLink" href="/mobile.html">نسخه موبایل</a><div class="live" id="connection"><i></i><span>در حال اتصال...</span></div><button class="btn" id="refresh">⟳ بروزرسانی</button></div></header>
@@ -294,7 +294,7 @@ html.mobile-view .mobile-bottom-nav a.active{background:#f2e3d5;color:#6c3f2e;fo
  <a href="#stocks"><span>▤</span><small>سهام</small></a>
 </nav>
 <script>
-const API="https://iran-market-api.pooria-miir.workers.dev";
+// Market data is fetched directly from NerkhAra; the dashboard no longer depends on the Cloudflare API.
 const nf=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:0}), dec=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2});
 const money=n=>n!==null&&n!==undefined&&n!==""&&Number.isFinite(Number(n))?nf.format(Math.round(Number(n))):"—";
 const fmtDate=s=>{if(!s)return "—";const d=new Date(s.endsWith("Z")?s:s+"Z");return new Intl.DateTimeFormat("fa-IR",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Tehran"}).format(d)};
@@ -397,38 +397,61 @@ function makeCharts(rows,hist){
   lineEl.innerHTML=`<svg viewBox="0 0 ${w} ${H}" style="width:100%;height:100%;font-family:Tahoma">${grid}<polygon points="${area}" fill="rgba(166,77,61,.13)"/><polyline points="${line}" fill="none" stroke="#a64d3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${labels}</svg>`;
 }
 async function loadData(){
- if(busy)return;busy=true;const btn=document.querySelector("#refresh");btn.disabled=true;btn.textContent="در حال دریافت...";
+ if(busy)return;
+ busy=true;
+ const btn=document.querySelector("#refresh");
+ btn.disabled=true;
+ btn.textContent="در حال دریافت...";
  try{
-  const res=await fetch(API+"/api/prices",{cache:"no-store"});if(!res.ok)throw new Error("API پاسخ "+res.status+" برگرداند");
-  const data=await res.json();if(!data.ok||!Array.isArray(data.prices)||!data.prices.length)throw new Error("داده‌ای از API دریافت نشد");
-  const displayPrices=[...data.prices];
-  // USDT and EUR are fetched directly from NerkhAra. Its API quotes IRT (toman),
-  // while this dashboard displays IRR (rial), so convert toman to rial by x10.
+  const res=await fetch("https://nerkhara.com/api/v1/latest.json",{cache:"no-store"});
+  if(!res.ok)throw new Error("منبع قیمت HTTP "+res.status+" برگرداند");
+  const payload=await res.json();
+  if(!Array.isArray(payload.items)||!payload.items.length)throw new Error("خوراک قیمت بازار خالی است");
+  const allowed=new Set(Object.keys(meta));
+  const displayPrices=payload.items
+   .filter(item=>allowed.has(item.id))
+   .map(item=>({
+    asset_key:item.id,
+    price:item.price==null?null:Number(item.price)*(item.unit==="IRT"?10:1),
+    currency:item.unit==="IRT"?"IRR":item.unit,
+    change_pct:item.change_pct,
+    source_name:"NerkhAra",
+    source_url:item.page?.fa||"https://nerkhara.com/",
+    fetched_at:item.updated_utc||payload.generated_utc,
+    stale:item.stale,
+    sources:item.sources
+   }));
+  if(displayPrices.length!==allowed.size)throw new Error("همه دارایی‌های موردنیاز داشبورد از منبع دریافت نشدند");
+  const referenceItems=Object.fromEntries(payload.items.map(item=>[item.id,item]));
+  renderMetrics(displayPrices,referenceItems);
+  renderCoins(displayPrices);
+  setConnection(true,payload.stale?"اتصال برقرار · آخرین داده ذخیره‌شده":"اتصال برقرار · داده زنده");
+  let hist=null;
   try{
-   const usdtRes=await fetch("https://nerkhara.com/api/v1/latest/usdt.json",{cache:"no-store"});
-   if(!usdtRes.ok)throw new Error("USDT source HTTP "+usdtRes.status);
-   const usdtData=await usdtRes.json(),item=usdtData.item;
-   if(!item||!Number.isFinite(Number(item.price)))throw new Error("USDT price unavailable");
-   displayPrices.push({asset_key:"usdt",price:Number(item.price)*10,currency:"IRR",source_name:"NerkhAra",source_url:item.page?.fa||"https://nerkhara.com/tether/",fetched_at:item.updated_utc||usdtData.generated_utc,stale:item.stale});
-  }catch(e){displayPrices.push({asset_key:"usdt",price:null,currency:"IRR",source_name:"NerkhAra · در دسترس نیست",source_url:"https://nerkhara.com/tether/",fetched_at:null});}
-  try{
-   const eurRes=await fetch("https://nerkhara.com/api/v1/latest/eur.json",{cache:"no-store"});
-   if(!eurRes.ok)throw new Error("EUR source HTTP "+eurRes.status);
-   const eurData=await eurRes.json(),item=eurData.item;
-   if(!item||!Number.isFinite(Number(item.price)))throw new Error("EUR price unavailable");
-   displayPrices.push({asset_key:"eur",price:Number(item.price)*10,currency:"IRR",source_name:"NerkhAra",source_url:item.page?.fa||"https://nerkhara.com/eur/",fetched_at:item.updated_utc||eurData.generated_utc});
-  }catch(e){displayPrices.push({asset_key:"eur",price:null,currency:"IRR",source_name:"NerkhAra · در دسترس نیست",source_url:"https://nerkhara.com/eur/",fetched_at:null});}
-  let referenceItems={};
-  try{
-   const refs=await fetch("https://nerkhara.com/api/v1/latest.json",{cache:"no-store"});
-   if(refs.ok){const payload=await refs.json();for(const item of (payload.items||[])){const key=item.id==="eur"?"eur":item.id==="usdt"?"usdt":item.id==="usd"?"usd":item.id==="xau"?"xau":item.id;referenceItems[key]=item;}}
-  }catch(e){/* keep dashboard usable if the reference feed is temporarily unavailable */}
-  renderMetrics(displayPrices,referenceItems);renderCoins(data.prices);setConnection(true,"اتصال برقرار · داده زنده");
-  let hist=null;try{const h=await fetch(API+"/api/history?asset=usd&days=30",{cache:"no-store"});if(h.ok)hist=await h.json()}catch(e){}
-  makeCharts(data.prices,hist);
+   const historyResponse=await fetch("https://nerkhara.com/api/v1/history/usd.json",{cache:"no-store"});
+   if(historyResponse.ok){
+    const historyData=await historyResponse.json();
+    if(Array.isArray(historyData.points)){
+     hist={points:historyData.points.slice(-30).map(([date,price])=>({
+      price:Number(price)*10,
+      fetched_at:date
+     }))};
+    }
+   }
+  }catch(e){/* keep the current price dashboard available if historical data is temporarily unavailable */}
+  makeCharts(displayPrices,hist);
   document.querySelector("#error").style.display="none";
- }catch(e){setConnection(false,"خطا در اتصال");const el=document.querySelector("#error");el.textContent="دریافت اطلاعات با خطا مواجه شد: "+e.message;el.style.display="block";document.querySelector("#metrics").innerHTML='<div class="empty">اتصال برقرار نشد؛ دکمه بروزرسانی را بزنید.</div>'}
- finally{busy=false;btn.disabled=false;btn.textContent="⟳ بروزرسانی"}
+ }catch(e){
+  setConnection(false,"خطا در دریافت داده");
+  const el=document.querySelector("#error");
+  el.textContent="دریافت اطلاعات با خطا مواجه شد: "+e.message;
+  el.style.display="block";
+  document.querySelector("#metrics").innerHTML='<div class="empty">اتصال به منبع قیمت برقرار نشد؛ دکمه بروزرسانی را بزنید.</div>';
+ }finally{
+  busy=false;
+  btn.disabled=false;
+  btn.textContent="⟳ بروزرسانی";
+ }
 }
 document.querySelector("#refresh").addEventListener("click",loadData);
 (function(){
