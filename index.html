@@ -106,7 +106,71 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff8f1 0%,transparent 36%),va
 @media(max-width:760px){.stock-grid,.stock-valuation{grid-template-columns:1fr}.stock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-kpi strong{font-size:16px}}
 @media(max-width:430px){.stock-hero{padding:14px}.stock-kpi{padding:10px}.stock-kpi strong{font-size:14px}.watchlist-form{flex-wrap:wrap}.watchlist-form button{width:100%}}
 
-</style></head>
+
+/* Dedicated phone mode */
+.mobile-bottom-nav{display:none}
+html.mobile-view{scroll-behavior:smooth;scroll-padding-top:14px}
+html.mobile-view body{min-width:320px;overflow-x:hidden}
+html.mobile-view .layout{display:block;min-height:100vh}
+html.mobile-view .sidebar{display:none!important}
+html.mobile-view main{width:100%;max-width:680px;margin:0 auto;padding:12px 12px calc(94px + env(safe-area-inset-bottom))}
+html.mobile-view .topbar{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin-bottom:14px;padding:8px 0 12px;border-bottom:1px solid var(--line)}
+html.mobile-view .heading h1{font-size:19px;line-height:1.5}
+html.mobile-view .heading p{font-size:10px;line-height:1.9}
+html.mobile-view .top-actions{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:nowrap}
+html.mobile-view .live{display:flex;flex:1;min-width:0;min-height:40px;padding:7px 9px;font-size:10px;white-space:nowrap}
+html.mobile-view .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 10px;font-size:10px;white-space:nowrap;text-decoration:none}
+html.mobile-view .section-head{align-items:flex-start;flex-direction:column;gap:4px;margin:18px 0 10px}
+html.mobile-view .section-head h2{font-size:14px}
+html.mobile-view .section-head span{font-size:9px;line-height:1.7}
+html.mobile-view .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html.mobile-view .metric{min-width:0;padding:10px;border-radius:13px}
+html.mobile-view .metric-top{min-height:60px;gap:7px}
+html.mobile-view .metric-icon{width:54px;height:52px;min-width:54px;border-radius:10px}
+html.mobile-view .metric-name{max-width:calc(100% - 61px);min-height:30px;padding:5px 7px;font-size:10px;line-height:1.45;border-radius:8px}
+html.mobile-view .metric-value{font-size:16px;margin:7px 0 5px;overflow-wrap:anywhere}
+html.mobile-view .metric-bottom{gap:5px;flex-wrap:wrap;font-size:9px}
+html.mobile-view .metric-source{gap:6px;align-items:flex-start;flex-direction:column}
+html.mobile-view .metric-source-details{font-size:8px;line-height:1.8}
+html.mobile-view .panels{grid-template-columns:1fr;gap:10px}
+html.mobile-view .panel{padding:13px;border-radius:14px}
+html.mobile-view .panel-title{gap:8px;align-items:flex-start}
+html.mobile-view .panel-title h3{font-size:12px}
+html.mobile-view .panel-title small{font-size:9px;text-align:left}
+html.mobile-view .chartbox{height:190px}
+html.mobile-view .table-wrap,html.mobile-view .stock-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+html.mobile-view table{min-width:620px}
+html.mobile-view th,html.mobile-view td{padding:10px 11px;font-size:9px}
+html.mobile-view .stock-section{scroll-margin-top:12px}
+html.mobile-view .stock-hero{grid-template-columns:1fr;gap:12px;padding:14px}
+html.mobile-view .stock-intro h3{font-size:17px}
+html.mobile-view .stock-intro p{font-size:11px}
+html.mobile-view .stock-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html.mobile-view .stock-kpi{padding:10px}
+html.mobile-view .stock-kpi strong{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+html.mobile-view .stock-grid,html.mobile-view .stock-valuation{grid-template-columns:1fr;gap:10px}
+html.mobile-view .stock-panel{padding:13px}
+html.mobile-view .stock-table{min-width:560px}
+html.mobile-view .stock-head-row{align-items:flex-start;flex-direction:column}
+html.mobile-view .watchlist-form{flex-wrap:wrap}
+html.mobile-view .watchlist-form input{width:100%;min-height:42px}
+html.mobile-view .watchlist-form button{width:100%;min-height:42px}
+html.mobile-view .stock-note{font-size:10px;padding:10px}
+html.mobile-view .footer{font-size:9px}
+html.mobile-view .mobile-bottom-nav{position:fixed;z-index:100;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(255,250,245,.97);border-top:1px solid #ead5c7;box-shadow:0 -5px 20px #70433218;backdrop-filter:blur(12px)}
+html.mobile-view .mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:49px;border-radius:10px;color:#806557;text-decoration:none;font-size:10px}
+html.mobile-view .mobile-bottom-nav a span{font-size:17px;line-height:1.2}
+html.mobile-view .mobile-bottom-nav a.active{background:#f2e3d5;color:#6c3f2e;font-weight:800}
+@media(max-width:370px){
+ html.mobile-view main{padding-left:9px;padding-right:9px}
+ html.mobile-view .metric{padding:8px}
+ html.mobile-view .metric-icon{width:48px;height:48px;min-width:48px}
+ html.mobile-view .metric-name{max-width:calc(100% - 54px);font-size:9px;padding:4px 6px}
+ html.mobile-view .metric-value{font-size:14px}
+ html.mobile-view .top-actions{gap:5px}
+ html.mobile-view .btn{padding:7px 8px;font-size:9px}
+}
+</style><script>(function(){try{if(new URLSearchParams(location.search).get('mobile')==='1')document.documentElement.classList.add('mobile-view')}catch(e){}})();</script></head>
 <body><div class="layout">
 <aside class="sidebar">
  <div class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 34 18 22l7 6L39 11" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 11h10v10" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round"/><path d="M8 39h32" stroke="#f4d7ad" stroke-width="3" stroke-linecap="round"/></svg></div><div><strong>MARKET VIEW</strong><small>داشبورد تحلیل بازار</small></div></div>
@@ -114,7 +178,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff8f1 0%,transparent 36%),va
  <div class="side-note"><b>داده‌های زنده بازار</b>قیمت‌ها از API اختصاصی داشبورد دریافت می‌شوند و هر ۱۵ دقیقه به‌روزرسانی خواهند شد.</div>
 </aside>
 <main id="overview">
- <header class="topbar"><div class="heading"><h1>داشبورد بازار طلا و ارز</h1><p>نمای کلی بازار ایران · پایش قیمت‌ها و تحلیل حباب سکه</p></div><div class="top-actions"><div class="live" id="connection"><i></i><span>در حال اتصال...</span></div><button class="btn" id="refresh">⟳ بروزرسانی</button></div></header>
+ <header class="topbar"><div class="heading"><h1>داشبورد بازار طلا و ارز</h1><p>نمای کلی بازار ایران · پایش قیمت‌ها و تحلیل حباب سکه</p></div><div class="top-actions"><a class="btn" id="viewModeLink" href="/mobile.html">نسخه موبایل</a><div class="live" id="connection"><i></i><span>در حال اتصال...</span></div><button class="btn" id="refresh">⟳ بروزرسانی</button></div></header>
  <div class="error" id="error"></div>
  <div class="section-head"><h2>شاخص‌های اصلی بازار</h2><span id="updated">در انتظار دریافت اطلاعات...</span></div>
  <section class="grid" id="metrics"><div class="empty">در حال دریافت قیمت‌های بازار...</div></section>
@@ -223,6 +287,12 @@ body{background:radial-gradient(ellipse at 12% 0%,#fff8f1 0%,transparent 36%),va
  <section class="source-box"><strong>منبع و روش محاسبه</strong><br>قیمت‌های بازار از <a href="https://nerkhara.com/en/" target="_blank" rel="noopener">NerkhAra</a> دریافت می‌شوند. ارزش ذاتی سکه به‌صورت تخمینی از قیمت طلای ۱۸ عیار و وزن استاندارد طلای هر قطعه محاسبه می‌شود؛ هزینه ضرب، مالیات، اختلاف عیار و سایر هزینه‌ها در آن لحاظ نشده است. حباب برابر اختلاف قیمت بازار و ارزش ذاتی تخمینی است.</section>
  <div class="footer">واحد قیمت‌های داخلی: ریال · انس جهانی: دلار به‌ازای اونس تروا · بازه به‌روزرسانی خودکار صفحه: ۱۵ دقیقه. این داشبورد ابزار اطلاع‌رسانی است و قیمت‌ها ممکن است با بازار لحظه‌ای اختلاف داشته باشند.</div>
 </main></div>
+<nav class="mobile-bottom-nav" aria-label="ناوبری داشبورد">
+ <a class="active" href="#overview"><span>⌂</span><small>بازار</small></a>
+ <a href="#analysis"><span>▥</span><small>نمودار</small></a>
+ <a href="#coins"><span>◉</span><small>حباب سکه</small></a>
+ <a href="#stocks"><span>▤</span><small>سهام</small></a>
+</nav>
 <script>
 const API="https://iran-market-api.pooria-miir.workers.dev";
 const nf=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:0}), dec=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2});
@@ -361,6 +431,16 @@ async function loadData(){
  finally{busy=false;btn.disabled=false;btn.textContent="⟳ بروزرسانی"}
 }
 document.querySelector("#refresh").addEventListener("click",loadData);
+(function(){
+ const isMobile=document.documentElement.classList.contains('mobile-view');
+ const switchLink=document.querySelector('#viewModeLink');
+ if(switchLink&&isMobile){switchLink.href='/';switchLink.textContent='نسخه کامل'}
+ document.querySelectorAll('.mobile-bottom-nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('.mobile-bottom-nav a').forEach(x=>x.classList.remove('active'));
+  a.classList.add('active');
+ }));
+})();
+
 loadData();setInterval(loadData,15*60*1000);
 
 async function loadStockResearch(){
