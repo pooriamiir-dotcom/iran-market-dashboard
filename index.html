@@ -255,27 +255,131 @@ input[type="range"]{accent-color:#4E8D9C}
 html.mobile-view .mobile-bottom-nav{background:rgba(255,255,255,.97);border-top-color:#DCE8E3;box-shadow:0 -5px 20px rgba(18,52,88,.10)}
 html.mobile-view .mobile-bottom-nav a{color:#527079}
 html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
+
+/* Multi-page navigation and asset history views */
+.route-page[hidden]{display:none!important}
+.metric-link{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+.metric-link:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(18,52,88,.12)}
+.metric-link:focus-visible,.asset-directory-card:focus-visible,.asset-link:focus-visible{outline:3px solid #85C79A;outline-offset:3px}
+.asset-link{color:#123458;text-decoration:none;font-weight:800}
+.asset-link:hover{color:#347B8C;text-decoration:underline}
+.page-intro{margin:0 0 14px;background:linear-gradient(120deg,#F0F6F2,#FFFFFF)}
+.page-intro strong{color:#123458;font-size:13px}
+.page-intro p{font-size:11px;color:#58717A;line-height:2;margin:6px 0 0}
+.asset-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.asset-directory-card{min-width:0;display:flex;align-items:center;gap:12px;padding:15px;background:linear-gradient(150deg,#FFFFFF,#F5F9F6);border:1px solid #DCE8E3;border-radius:15px;box-shadow:0 5px 16px rgba(18,52,88,.06);text-decoration:none;color:#123458;transition:transform .16s ease,box-shadow .16s ease}
+.asset-directory-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(18,52,88,.11)}
+.directory-icon{width:52px;height:48px;flex:none;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#EDF7BD,#E2F0E7);color:#286B72;padding:4px}
+.directory-icon img{width:100%;height:100%;object-fit:contain}
+.directory-icon svg{width:100%;height:100%}
+.directory-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:5px}
+.directory-copy strong{font-size:11px}
+.directory-copy b{font-size:15px;direction:ltr;text-align:right;white-space:nowrap}
+.directory-copy b small{font-size:9px;color:#58717A;font-weight:500}
+.directory-change{font-size:9px}
+.directory-arrow{color:#4E8D9C;font-size:20px}
+.page-actions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin:0 0 14px}
+.asset-detail-panel{padding:20px}
+.asset-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:2px 2px 18px;border-bottom:1px solid #DCE8E3}
+.asset-kicker{font-size:10px;color:#4E8D9C;font-weight:800}
+.asset-detail-head h2{font-size:19px;color:#123458;margin:7px 0 5px}
+.asset-current-price{font-size:27px;font-weight:900;color:#123458;direction:ltr;text-align:right;letter-spacing:-.4px}
+.asset-quote-meta{font-size:10px;color:#58717A;margin-top:7px}
+.asset-detail-head .source-link{white-space:nowrap;margin-top:8px}
+.history-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0 22px}
+.history-stat{border:1px solid #DCE8E3;background:linear-gradient(145deg,#FFFFFF,#F2F7F4);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.history-stat small{color:#58717A;font-size:10px}
+.history-stat strong{color:#123458;font-size:20px;font-weight:900;direction:ltr;text-align:right}
+.history-stat span{color:#6B858A;font-size:9px;line-height:1.7}
+.asset-chart-title{margin:4px 0 12px}
+.period-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.period-tabs button{font:inherit;font-size:10px;font-weight:800;cursor:pointer;color:#31566A;background:#F0F6F2;border:1px solid #DCE8E3;border-radius:9px;padding:9px 13px}
+.period-tabs button.active{color:#123458;background:#EDF7BD;border-color:#DCE8C4;box-shadow:inset 0 0 0 1px rgba(133,199,154,.18)}
+.asset-history-chart{height:350px;width:100%;overflow:hidden;border:1px solid #E3ECE7;border-radius:13px;background:#FCFEFC;padding:8px}
+.history-status{font-size:10px;color:#527079;line-height:1.9;margin-top:10px;padding:9px 11px;border-radius:9px;background:#F0F6F2}
+.history-footnote{font-size:9px;line-height:2;color:#71868B;margin-top:10px}
+@media(max-width:1050px){.asset-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .asset-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .asset-directory-card{padding:10px;gap:8px;border-radius:12px}
+ .directory-icon{width:42px;height:42px}
+ .directory-copy strong{font-size:10px}
+ .directory-copy b{font-size:12px}
+ .directory-change{font-size:8px}
+ .directory-arrow{font-size:16px}
+ .page-actions{margin-bottom:10px}
+ .asset-detail-panel{padding:13px}
+ .asset-detail-head{gap:8px;padding-bottom:13px}
+ .asset-detail-head h2{font-size:16px}
+ .asset-current-price{font-size:22px}
+ .asset-detail-head .source-link{font-size:9px}
+ .history-stat-grid{gap:7px;margin:12px 0 17px}
+ .history-stat{padding:9px 7px;gap:5px}
+ .history-stat small{font-size:9px}
+ .history-stat strong{font-size:15px}
+ .history-stat span{font-size:8px}
+ .period-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .period-tabs button{padding:8px 4px;font-size:9px}
+ .asset-history-chart{height:255px;padding:3px}
+ .page-intro{padding:12px}
+}
+@media(max-width:360px){.asset-directory-grid{grid-template-columns:1fr}.history-stat strong{font-size:14px}}
 </style><script>(function(){try{if(new URLSearchParams(location.search).get('mobile')==='1')document.documentElement.classList.add('mobile-view')}catch(e){}})();</script></head>
 <body><div class="layout">
 <aside class="sidebar">
  <div class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 34 18 22l7 6L39 11" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 11h10v10" fill="none" stroke="#fff7e9" stroke-width="4" stroke-linecap="round"/><path d="M8 39h32" stroke="#f4d7ad" stroke-width="3" stroke-linecap="round"/></svg></div><div><strong>MARKET VIEW</strong><small>داشبورد تحلیل بازار</small></div></div>
- <div class="nav"><div class="nav-title">نمای کلی</div><a class="active" href="#overview"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>داشبورد بازار</a><a href="#analysis"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18 9 12l4 3 8-9"/><path d="M15 6h6v6"/></svg></span>تحلیل و نمودارها</a><a href="#coins"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M9 12h6M12 9v6"/></svg></span>حباب سکه</a><a href="#stocks"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 16l4-5 4 2 6-8"/><path d="M15 5h4v4"/></svg></span>تحلیل سهام</a></div>
+ <div class="nav"><div class="nav-title">نمای کلی</div><a class="active" data-nav="home" href="./"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>داشبورد بازار</a><a data-nav="charts" href="?page=charts"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 18 9 12l4 3 8-9"/><path d="M15 6h6v6"/></svg></span>نمودارها</a><a data-nav="coins" href="./#coins"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M9 12h6M12 9v6"/></svg></span>حباب سکه</a><a data-nav="stocks" href="?page=stocks"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 16l4-5 4 2 6-8"/><path d="M15 5h4v4"/></svg></span>تحلیل سهام</a></div>
  <div class="side-note"><b>داده‌های زنده بازار</b>قیمت‌ها مستقیماً از خوراک عمومی NerkhAra دریافت می‌شوند و هر ۱۵ دقیقه به‌روزرسانی خواهند شد.</div>
 </aside>
 <main id="overview">
  <header class="topbar"><div class="heading"><h1>داشبورد بازار طلا و ارز</h1><p>نمای کلی بازار ایران · پایش قیمت‌ها و تحلیل حباب سکه</p></div><div class="top-actions"><a class="btn" id="viewModeLink" href="./mobile.html">نسخه موبایل</a><div class="live" id="connection"><i></i><span>در حال اتصال...</span></div><button class="btn" id="refresh">⟳ بروزرسانی</button></div></header>
+ <div id="homePage" class="route-page">
  <div class="error" id="error"></div>
  <div class="section-head"><h2>شاخص‌های اصلی بازار</h2><span id="updated">در انتظار دریافت اطلاعات...</span></div>
  <section class="grid" id="metrics"><div class="empty">در حال دریافت قیمت‌های بازار...</div></section>
- <div class="section-head" id="analysis"><h2>تحلیل بازار</h2><span>روند تاریخی بر اساس داده‌های ذخیره‌شده</span></div>
- <section class="panels">
-  <article class="panel"><div class="panel-title"><h3>روند قیمت دلار آزاد</h3><small id="history-note">تاریخچه موجود در پایگاه داده</small></div><div class="chartbox"><div id="chart" role="img" aria-label="نمودار روند قیمت دلار آزاد"></div></div></article>
-  <article class="panel"><div class="panel-title"><h3>مقایسه قیمت طلا</h3><small>ریال / گرم</small></div><div class="chartbox"><div id="goldChart" role="img" aria-label="نمودار مقایسه قیمت طلای ۱۸ و ۲۴ عیار"></div></div></article>
- </section>
  <div class="section-head" id="coins"><h2>وضعیت بازار سکه</h2><span>ارزش فلز، قیمت بازار و حباب محاسباتی</span></div>
  <section class="panel table-panel"><div class="panel-title"><h3>تحلیل حباب انواع سکه</h3><small>واحد تمام قیمت‌ها: ریال</small></div><div class="table-wrap"><table><thead><tr><th>دارایی</th><th>قیمت بازار</th><th>ارزش ذاتی تقریبی</th><th>حباب (ریال)</th><th>حباب (%)</th><th>وضعیت</th></tr></thead><tbody id="coinRows"><tr><td colspan="6" class="empty">در انتظار داده‌ها...</td></tr></tbody></table></div></section>
 
- <div class="section-head stock-section" id="stocks"><h2>تحلیل بنیادی سهام</h2><span>پرونده تحلیلی و ارزش‌گذاری نمادهای منتخب</span></div>
+ 
+ <section class="source-box"><strong>منبع و روش محاسبه</strong><br>قیمت‌های بازار از <a href="https://nerkhara.com/en/" target="_blank" rel="noopener">NerkhAra</a> دریافت می‌شوند. ارزش ذاتی سکه به‌صورت تخمینی از قیمت طلای ۱۸ عیار و وزن استاندارد طلای هر قطعه محاسبه می‌شود؛ هزینه ضرب، مالیات، اختلاف عیار و سایر هزینه‌ها در آن لحاظ نشده است. حباب برابر اختلاف قیمت بازار و ارزش ذاتی تخمینی است.</section>
+ <div class="footer">واحد قیمت‌های داخلی: ریال · انس جهانی: دلار به‌ازای اونس تروا · بازه به‌روزرسانی خودکار صفحه: ۱۵ دقیقه. این داشبورد ابزار اطلاع‌رسانی است و قیمت‌ها ممکن است با بازار لحظه‌ای اختلاف داشته باشند.</div>
+ </div>
+
+ <div id="chartsPage" class="route-page" hidden>
+  <div class="section-head"><h2>نمودارهای دارایی‌ها</h2><span>برای مشاهده تاریخچه و درصد تغییر، یک دارایی را انتخاب کن.</span></div>
+  <div class="panel page-intro"><strong>تاریخچه قیمت بازار</strong><p>نمودارها از تاریخچه روزانه NerkhAra خوانده می‌شوند. هر دارایی صفحه و نشانی مستقل دارد؛ برای بازگشت از دکمه بالای صفحه استفاده کن.</p></div>
+  <section class="grid asset-directory-grid" id="assetDirectory"><div class="empty">در حال آماده‌سازی فهرست دارایی‌ها...</div></section>
+ </div>
+
+ <div id="assetPage" class="route-page" hidden>
+  <div class="page-actions">
+   <a class="btn" id="assetBackHome" href="./">← بازگشت به خانه</a>
+   <a class="btn" id="assetBackCharts" href="?page=charts">فهرست نمودارها</a>
+  </div>
+  <section class="panel asset-detail-panel">
+   <div class="asset-detail-head">
+    <div><span class="asset-kicker">تاریخچه قیمت بازار</span><h2 id="assetPageTitle">در حال بارگذاری دارایی...</h2><div id="assetCurrentPrice" class="asset-current-price">—</div><div id="assetQuoteMeta" class="asset-quote-meta">در انتظار دریافت آخرین نرخ...</div></div>
+    <a id="assetSourceLink" class="source-link" href="https://nerkhara.com/" target="_blank" rel="noopener">منبع نرخ ↗</a>
+   </div>
+   <div id="assetHistoryStats" class="history-stat-grid">
+    <div class="history-stat"><small>تغییر هفتگی</small><strong>—</strong><span>در حال محاسبه</span></div>
+    <div class="history-stat"><small>تغییر ۳۰ روزه</small><strong>—</strong><span>در حال محاسبه</span></div>
+    <div class="history-stat"><small>تغییر سالانه</small><strong>—</strong><span>در حال محاسبه</span></div>
+   </div>
+   <div class="panel-title asset-chart-title"><h3>نمودار تغییرات قیمت</h3><small id="assetHistoryRangeLabel">۳۰ روز اخیر</small></div>
+   <div class="period-tabs" id="assetPeriodTabs">
+    <button type="button" data-range="week">هفتگی · ۷ روز</button>
+    <button type="button" data-range="month" class="active">ماهانه · ۳۰ روز</button>
+    <button type="button" data-range="year">سالانه · ۳۶۵ روز</button>
+   </div>
+   <div id="assetHistoryChart" class="asset-history-chart"><div class="empty">در حال دریافت تاریخچه قیمت...</div></div>
+   <div id="assetHistoryStatus" class="history-status">تاریخچه روزانه از منبع داده دریافت می‌شود.</div>
+   <div class="history-footnote">نقاط نمودار، میانگین ثبت‌شده روزانه در منبع NerkhAra هستند؛ بنابراین ممکن است با قیمت لحظه‌ای کارت بالا اختلاف جزئی داشته باشند. درصد تغییر هر بازه از اولین و آخرین نقطه موجود در همان بازه محاسبه می‌شود.</div>
+  </section>
+ </div>
+
+ <div id="stocksPage" class="route-page" hidden>
+<div class="section-head stock-section" id="stocks"><h2>تحلیل بنیادی سهام</h2><span>پرونده تحلیلی و ارزش‌گذاری نمادهای منتخب</span></div>
  <section class="stock-hero">
   <div class="stock-intro"><span class="stock-tag">پرونده فعال · نماد افق</span><h3>فروشگاه‌های زنجیره‌ای افق کوروش</h3><p>تحلیل بنیادی بر پایه صورت‌های مالی میان‌دوره‌ای، گزارش فعالیت ماهانه، تابلو معاملات و سناریوهای ارزش‌گذاری. آخرین داده‌های تابلو قابل بازیابی: ۲۶ آذر ۱۴۰۵.</p><div class="stock-sources" style="margin-top:12px"><a href="https://www.tsetmc.com/instInfo/49502666250908008" target="_blank" rel="noopener">تابلوی TSETMC</a><a href="https://codal.ir/ReportList.aspx?search&Symbol=%D8%A7%D9%81%D9%82&LetterType=6&PageNumber=1" target="_blank" rel="noopener">افشاهای کدال</a></div></div>
   <div class="stock-kpis">
@@ -369,14 +473,14 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
  </section>
  <div class="stock-note">واحد ارقام صورت‌های مالی در این بخش «همت» است. سود شرکت اصلی و سود تلفیقی جداگانه گزارش شده‌اند. قیمت تابلو آخرین دادهٔ قابل بازیابی است و در زمان تعطیلی بازار ثابت می‌ماند. این بخش ابزار تحلیلی/اطلاع‌رسانی است و توصیهٔ خرید یا فروش نیست.</div>
 
- <section class="source-box"><strong>منبع و روش محاسبه</strong><br>قیمت‌های بازار از <a href="https://nerkhara.com/en/" target="_blank" rel="noopener">NerkhAra</a> دریافت می‌شوند. ارزش ذاتی سکه به‌صورت تخمینی از قیمت طلای ۱۸ عیار و وزن استاندارد طلای هر قطعه محاسبه می‌شود؛ هزینه ضرب، مالیات، اختلاف عیار و سایر هزینه‌ها در آن لحاظ نشده است. حباب برابر اختلاف قیمت بازار و ارزش ذاتی تخمینی است.</section>
- <div class="footer">واحد قیمت‌های داخلی: ریال · انس جهانی: دلار به‌ازای اونس تروا · بازه به‌روزرسانی خودکار صفحه: ۱۵ دقیقه. این داشبورد ابزار اطلاع‌رسانی است و قیمت‌ها ممکن است با بازار لحظه‌ای اختلاف داشته باشند.</div>
+ 
+ </div>
 </main></div>
 <nav class="mobile-bottom-nav" aria-label="ناوبری داشبورد">
- <a class="active" href="#overview"><span>⌂</span><small>بازار</small></a>
- <a href="#analysis"><span>▥</span><small>نمودار</small></a>
- <a href="#coins"><span>◉</span><small>حباب سکه</small></a>
- <a href="#stocks"><span>▤</span><small>سهام</small></a>
+ <a class="active" data-nav="home" href="./"><span>⌂</span><small>بازار</small></a>
+ <a data-nav="charts" href="?page=charts"><span>▥</span><small>نمودار</small></a>
+ <a data-nav="coins" href="./#coins"><span>◉</span><small>حباب سکه</small></a>
+ <a data-nav="stocks" href="?page=stocks"><span>▤</span><small>سهام</small></a>
 </nav>
 <script>
 // Market data is fetched directly from NerkhAra; the dashboard no longer depends on the Cloudflare API.
@@ -421,7 +525,152 @@ const meta={
  "coin-quarter":{label:"ربع‌سکه",unit:"ریال",icon:"quarter",color:"#4E8D9C",tint:"#EDF7BD"},
  "coin-gram":{label:"سکه گرمی",unit:"ریال",icon:"coin",color:"#4E8D9C",tint:"#EDF7BD"}
 };
-let chart=null,goldChart=null,busy=false;
+let busy=false,currentRows=[],currentRefs={},routePage="home",routeAsset=null,assetHistory=null,historyCache={};
+
+function routeUrl(params={},hash="",mobileOverride=null){
+ const q=new URLSearchParams();
+ const mobile=mobileOverride===null?(new URLSearchParams(location.search).get("mobile")==="1"):mobileOverride;
+ if(mobile)q.set("mobile","1");
+ Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")q.set(k,String(v))});
+ return "./"+(q.toString()?"?"+q.toString():"")+(hash?"#"+hash:"");
+}
+function routeTitle(page,asset){
+ const titles={
+  home:["داشبورد بازار طلا و ارز","قیمت‌های اصلی بازار و تحلیل حباب سکه"],
+  charts:["نمودارهای بازار","تاریخچه قیمت و تغییرات دارایی‌های منتخب"],
+  stocks:["تحلیل بنیادی سهام","پرونده تحلیلی و ارزش‌گذاری نمادهای منتخب"]
+ };
+ if(asset&&meta[asset])return [meta[asset].label+" · نمودار قیمت","تغییرات هفتگی، ماهانه و سالانه بر اساس تاریخچه روزانه"];
+ return titles[page]||titles.home;
+}
+function initDashboardRoutes(){
+ const q=new URLSearchParams(location.search);
+ routeAsset=q.get("asset");
+ routePage=routeAsset?"asset":(q.get("page")||"home");
+ if(!["home","charts","stocks","asset"].includes(routePage))routePage="home";
+ if(routePage==="asset"&&(!routeAsset||!meta[routeAsset])){routePage="charts";routeAsset=null}
+ document.querySelectorAll(".route-page").forEach(el=>el.hidden=true);
+ const target=document.querySelector(routePage==="asset"?"#assetPage":routePage==="charts"?"#chartsPage":routePage==="stocks"?"#stocksPage":"#homePage");
+ if(target)target.hidden=false;
+ const [title,subtitle]=routeTitle(routePage,routeAsset);
+ document.querySelector(".heading h1").textContent=title;
+ document.querySelector(".heading p").textContent=subtitle;
+ const mobile=q.get("mobile")==="1";
+ const viewLink=document.querySelector("#viewModeLink");
+ if(viewLink){
+  const params=routeAsset?{asset:routeAsset}:(routePage!=="home"?{page:routePage}:{page:"home"});
+  viewLink.href=routeUrl(params,"",!mobile);
+  viewLink.textContent=mobile?"نسخه کامل":"نسخه موبایل";
+ }
+ const links={home:routeUrl({page:"home"}),charts:routeUrl({page:"charts"}),coins:routeUrl({page:"home"},"coins"),stocks:routeUrl({page:"stocks"})};
+ document.querySelectorAll("[data-nav]").forEach(a=>{
+  const key=a.dataset.nav;a.href=links[key]||links.home;
+  a.classList.toggle("active",key===(routePage==="asset"?"charts":routePage));
+ });
+ document.querySelector("#assetBackHome").href=routeUrl({page:"home"});
+ document.querySelector("#assetBackCharts").href=routeUrl({page:"charts"});
+ renderAssetDirectory();
+ if(routeAsset)loadAssetDetail(routeAsset);
+}
+function renderAssetDirectory(){
+ const el=document.querySelector("#assetDirectory");if(!el)return;
+ el.innerHTML=Object.keys(meta).map(id=>{
+  const m=meta[id],r=currentRows.find(x=>x.asset_key===id),visual=iconImages[id]?'<img src="'+iconImages[id]+'" alt="" loading="lazy">':icons[m.icon]||'<span>◈</span>';
+  const unit=r?.currency==="USD"?"USD":"ریال",value=r?formatAssetValue(r.price,id):"در حال دریافت...";
+  const change=r&&Number.isFinite(Number(r.change_pct))?'<span class="directory-change '+(Number(r.change_pct)>=0?"positive":"negative")+'">'+(Number(r.change_pct)>0?"+":"")+dec.format(Number(r.change_pct))+"٪ در ۲۴ ساعت</span>":"";
+  return '<a class="asset-directory-card" href="'+routeUrl({asset:id})+'"><span class="directory-icon">'+visual+'</span><span class="directory-copy"><strong>'+m.label+'</strong><b>'+value+' <small>'+unit+'</small></b>'+change+'</span><span class="directory-arrow">←</span></a>';
+ }).join("");
+}
+function formatAssetValue(value,id){
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return "—";
+ return id==="xau"?dec.format(Number(value)):money(value);
+}
+function formatAssetDate(date){
+ if(!date)return "—";
+ const d=new Date(date+"T00:00:00Z");
+ return new Intl.DateTimeFormat("fa-IR",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}).format(d);
+}
+function updateAssetQuote(){
+ if(!routeAsset)return;
+ const r=currentRows.find(x=>x.asset_key===routeAsset),m=meta[routeAsset];
+ if(!r||!m)return;
+ document.querySelector("#assetCurrentPrice").textContent=formatAssetValue(r.price,routeAsset)+" "+(r.currency==="USD"?"دلار آمریکا":"ریال");
+ const change=Number.isFinite(Number(r.change_pct))?(Number(r.change_pct)>0?"+":"")+dec.format(Number(r.change_pct))+"٪":"—";
+ document.querySelector("#assetQuoteMeta").textContent="تغییر ۲۴ ساعته: "+change+" · آخرین دریافت: "+fmtDate(r.fetched_at);
+}
+function periodWindow(points,days){
+ if(!points.length)return [];
+ const lastMs=Date.parse(points[points.length-1].date+"T00:00:00Z");
+ const cutoff=lastMs-(days-1)*86400000;
+ return points.filter(p=>Date.parse(p.date+"T00:00:00Z")>=cutoff);
+}
+function periodStats(points,days){
+ const subset=periodWindow(points,days);
+ if(subset.length<2)return {available:false,span:subset.length?1:0};
+ const span=Math.floor((Date.parse(subset[subset.length-1].date+"T00:00:00Z")-Date.parse(subset[0].date+"T00:00:00Z"))/86400000)+1;
+ const first=subset[0].value,last=subset[subset.length-1].value,pct=first?((last-first)/first)*100:null;
+ return {available:pct!==null&&span>=days*.8,partial:pct!==null,percent:pct,span,points:subset.length,subset};
+}
+function renderAssetStats(){
+ if(!assetHistory)return;
+ const items=[["هفتگی",7],["۳۰ روزه",30],["سالانه",365]];
+ document.querySelector("#assetHistoryStats").innerHTML=items.map(([label,days])=>{
+  const x=periodStats(assetHistory.points,days),full=x.available,pct=x.percent;
+  const txt=full?(pct>0?"+":"")+dec.format(pct)+"٪":"—";
+  const description=full?x.span+" روز پوشش تاریخچه":(x.span?("تاریخچه کافی نیست · "+x.span+" روز از "+days+" روز"):"داده‌ای برای این بازه موجود نیست");
+  return '<div class="history-stat"><small>تغییر '+label+'</small><strong class="'+(full?(pct>=0?"positive":"negative"):"")+'">'+txt+'</strong><span>'+description+'</span></div>';
+ }).join("");
+}
+function drawAssetChart(period){
+ const el=document.querySelector("#assetHistoryChart"),label=document.querySelector("#assetHistoryRangeLabel");
+ const tabs=document.querySelectorAll("#assetPeriodTabs button"),days=period==="week"?7:period==="year"?365:30;
+ label.textContent=period==="week"?"۷ روز اخیر":period==="year"?"۳۶۵ روز اخیر":"۳۰ روز اخیر";
+ tabs.forEach(b=>b.classList.toggle("active",b.dataset.range===period));
+ if(!assetHistory||!assetHistory.points.length){el.innerHTML='<div class="empty">تاریخچه قیمت برای این دارایی در منبع موجود نیست.</div>';return}
+ const subset=periodWindow(assetHistory.points,days);
+ if(subset.length<2){el.innerHTML='<div class="empty">برای ترسیم نمودار در این بازه حداقل دو نقطه تاریخی لازم است.</div>';return}
+ const first=subset[0],last=subset[subset.length-1];
+ const span=Math.floor((Date.parse(last.date+"T00:00:00Z")-Date.parse(first.date+"T00:00:00Z"))/86400000)+1,incomplete=span<days*.8;
+ const values=subset.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.12||Math.max(Math.abs(max)*.01,1);
+ const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=900,H=330,L=92,R=24,T=22,B=52,iw=W-L-R,ih=H-T-B;
+ const x=i=>L+(i/(subset.length-1))*iw,y=v=>T+((hi-v)/range)*ih;
+ const path=subset.map((p,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+y(p.value).toFixed(2)).join(" ");
+ const area=path+" L "+x(subset.length-1)+" "+(H-B)+" L "+L+" "+(H-B)+" Z";
+ const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3"/><text x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end" fill="#58717A" font-size="12">'+formatAssetValue(v,routeAsset)+'</text>'}).join("");
+ const idx=[...new Set([0,Math.floor((subset.length-1)/4),Math.floor((subset.length-1)/2),Math.floor(3*(subset.length-1)/4),subset.length-1])];
+ const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#58717A" font-size="12">'+formatAssetDate(subset[i].date)+'</text>').join("");
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تاریخی '+meta[routeAsset].label+'" style="width:100%;height:100%;font-family:Tahoma,sans-serif"><defs><linearGradient id="assetAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4E8D9C" stop-opacity=".28"/><stop offset="100%" stop-color="#85C79A" stop-opacity=".04"/></linearGradient></defs>'+grid+'<path d="'+area+'" fill="url(#assetAreaFill)"/><path d="'+path+'" fill="none" stroke="#4E8D9C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458"/>'+labels+'</svg>';
+ document.querySelector("#assetHistoryStatus").textContent=(incomplete?'داده کامل این بازه در منبع موجود نیست؛ نمودار فقط '+span+' روز تاریخچه موجود را نمایش می‌دهد. ':'')+"بازه نمودار: "+formatAssetDate(first.date)+" تا "+formatAssetDate(last.date)+" · "+subset.length+" نقطه روزانه. آخرین تاریخ تاریخچه: "+formatAssetDate(assetHistory.last||last.date)+".";
+}
+async function loadAssetDetail(id){
+ const m=meta[id];if(!m)return;
+ assetHistory=null;
+ document.querySelector("#assetPageTitle").textContent=m.label;
+ document.querySelector("#assetCurrentPrice").textContent="در حال دریافت آخرین نرخ...";
+ document.querySelector("#assetQuoteMeta").textContent="در حال اتصال به منبع قیمت";
+ document.querySelector("#assetHistoryChart").innerHTML='<div class="empty">در حال دریافت تاریخچه واقعی قیمت...</div>';
+ document.querySelector("#assetHistoryStatus").textContent="در حال خواندن تاریخچه روزانه از NerkhAra...";
+ document.querySelector("#assetSourceLink").href=currentRefs[id]?.page?.fa||"https://nerkhara.com/";
+ updateAssetQuote();
+ document.querySelectorAll("#assetPeriodTabs button").forEach(b=>b.onclick=()=>drawAssetChart(b.dataset.range));
+ try{
+  let data=historyCache[id];
+  if(!data){
+   const historyUrl=currentRefs[id]?.history?.json||("https://nerkhara.com/api/v1/history/"+encodeURIComponent(id)+".json");
+   const response=await fetch(historyUrl,{cache:"no-store"});
+   if(!response.ok)throw new Error("تاریخچه از منبع پاسخ "+response.status+" دریافت کرد.");
+   data=await response.json();historyCache[id]=data;
+  }
+  if(!Array.isArray(data.points)||!data.points.length)throw new Error("فایل تاریخچه برای این دارایی داده قابل ترسیم ندارد.");
+  const scale=data.unit==="toman"?10:1;
+  assetHistory={id,first:data.first,last:data.last,generated:data.generated_utc,unit:data.unit,points:data.points.map(p=>({date:p[0],value:Number(p[1])*scale})).filter(p=>Number.isFinite(p.value)).sort((a,b)=>a.date.localeCompare(b.date))};
+  renderAssetStats();drawAssetChart("month");
+ }catch(e){
+  document.querySelector("#assetHistoryStats").innerHTML='<div class="history-stat"><small>تاریخچه قیمت</small><strong>در دسترس نیست</strong><span>منبع برای این دارایی تاریخچه قابل استفاده ارائه نکرد.</span></div>';
+  document.querySelector("#assetHistoryChart").innerHTML='<div class="empty">'+e.message+'</div>';
+  document.querySelector("#assetHistoryStatus").textContent="قیمت لحظه‌ای و تغییر ۲۴ ساعته در صورت دریافت از منبع نمایش داده می‌شود؛ نمودار تاریخی در دسترس نیست.";
+ }
+}
 function setConnection(ok,msg){const el=document.querySelector("#connection");el.classList.toggle("off",!ok);el.querySelector("span").textContent=msg}
 function renderMetrics(rows, referenceItems={}){
  const ordered=Object.keys(meta).map(k=>rows.find(x=>x.asset_key===k)).filter(Boolean);
@@ -434,7 +683,7 @@ function renderMetrics(rows, referenceItems={}){
   const high=ref.high_24h!=null?Number(ref.high_24h)*((ref.unit==="IRT"||ref.unit==="IRR")?10:1):null;
   const range=(Number.isFinite(low)&&Number.isFinite(high))?`<div class="detail-range"><span>بازه ثبت‌شده:</span><b>${money(low)} تا ${money(high)} ${m.unit}</b></div>`:"";
   const detail=`<div class="metric-source-details"><div class="detail-head"><span>${count?`تجمیع ${count} منبع واقعی`:"منبع تجمیعی"}</span><span>${Number.isFinite(spread)?`اختلاف منابع ${dec.format(spread)}٪`:""}</span></div>${range}</div>`;
-  return `<article class="metric" data-asset="${r.asset_key}" style="--accent:${m.color};--tint:${m.tint}"><div class="metric-top"><span class="metric-name">${m.label}</span><span class="metric-icon">${visual}</span></div><div class="metric-value">${money(r.price)}</div><div class="metric-bottom"><span class="unit">${m.unit}</span><span class="unit">${r.currency==="USD"?"USD":"IRR"}</span></div>${change}<div class="metric-source"><span class="source-label"><i class="source-dot"></i>دریافت از ${r.source_name||"API"}</span><a class="source-link" href="${r.source_url||"https://nerkhara.com/en/"}" target="_blank" rel="noopener">منبع نرخ ↗</a></div>${detail}</article>`
+  return `<article class="metric metric-link" data-asset="${r.asset_key}" role="link" tabindex="0" aria-label="مشاهده نمودار ${m.label}" style="--accent:${m.color};--tint:${m.tint}"><div class="metric-top"><span class="metric-name">${m.label}</span><span class="metric-icon">${visual}</span></div><div class="metric-value">${money(r.price)}</div><div class="metric-bottom"><span class="unit">${m.unit}</span><span class="unit">${r.currency==="USD"?"USD":"IRR"}</span></div>${change}<div class="metric-source"><span class="source-label"><i class="source-dot"></i>دریافت از ${r.source_name||"API"}</span><a class="source-link" href="${r.source_url||"https://nerkhara.com/en/"}" target="_blank" rel="noopener">منبع نرخ ↗</a></div>${detail}</article>`
  }).join("");
  const latest=rows.map(x=>x.fetched_at).filter(Boolean).sort().at(-1);
  document.querySelector("#updated").textContent=latest?"آخرین دریافت داده‌ها: "+fmtDate(latest)+" · ساعت ایران":"زمان دریافت نامشخص";
@@ -453,33 +702,8 @@ function renderCoins(rows){
   const market=get(key),intrinsic=g18?calcIntrinsic(g18,weight):0,bubble=market-intrinsic,p=bubble/intrinsic*100;
   const cls=p>0?"positive":"negative",tag=p>20?"warn":p<0?"neg":"";
   const visual=iconImages[key]?`<img src="${iconImages[key]}" alt="${name}" loading="eager">`:icons[ic];
-  return `<tr><td><div class="asset"><span class="coin">${visual}</span>${name}</div></td><td>${money(market)}</td><td>${money(intrinsic)}</td><td class="${cls}">${money(bubble)}</td><td class="${cls}">${Number.isFinite(p)?dec.format(p)+"٪":"—"}</td><td><span class="tag ${tag}">${p>20?"حباب بالا":p<0?"کمتر از ارزش فلز":"حباب محدود"}</span></td></tr>`
+  return `<tr><td><div class="asset"><span class="coin">${visual}</span><a class="asset-link" href="${routeUrl({asset:key})}">${name}</a></div></td><td>${money(market)}</td><td>${money(intrinsic)}</td><td class="${cls}">${money(bubble)}</td><td class="${cls}">${Number.isFinite(p)?dec.format(p)+"٪":"—"}</td><td><span class="tag ${tag}">${p>20?"حباب بالا":p<0?"کمتر از ارزش فلز":"حباب محدود"}</span></td></tr>`
  }).join("");
-}
-function makeCharts(rows,hist){
-  const g18=Number(rows.find(x=>x.asset_key==="gold-18k")?.price||0);
-  const g24=Number(rows.find(x=>x.asset_key==="gold-24k")?.price||0);
-  const goldEl=document.querySelector("#goldChart");
-  const lineEl=document.querySelector("#chart");
-  const maxGold=Math.max(g18,g24,1)*1.12, w=700;
-  const goldBar=(label,value,y,color)=>`<text x="680" y="${y+18}" text-anchor="end" fill="#123458" font-size="13">${label}</text><rect x="175" y="${y}" width="480" height="28" rx="6" fill="#EDF7BD"/><rect x="175" y="${y}" width="${480*value/maxGold}" height="28" rx="6" fill="${color}"/><text x="${Math.max(185,165+480*value/maxGold)}" y="${y+19}" fill="#123458" font-size="11">${money(value)}</text>`;
-  goldEl.innerHTML=`<svg viewBox="0 0 700 220" style="width:100%;height:100%;font-family:Tahoma">${goldBar("طلای ۱۸ عیار",g18,55,"#4E8D9C")}${goldBar("طلای ۲۴ عیار",g24,125,"#85C79A")}</svg>`;
-
-  const pts=(hist?.points||[]).filter(p=>Number.isFinite(Number(p.price)));
-  document.querySelector("#history-note").textContent=pts.length?pts.length+" نقطه ثبت‌شده":"هنوز تاریخچه کافی ثبت نشده";
-  if(!pts.length){
-    lineEl.innerHTML='<div class="empty" style="height:100%;display:grid;place-items:center">هنوز داده تاریخی برای ترسیم نمودار ثبت نشده است.<br>با ذخیره‌شدن داده‌های بیشتر، روند قیمت نمایش داده می‌شود.</div>';
-    return;
-  }
-  const vals=pts.map(p=>Number(p.price)), min=Math.min(...vals), max=Math.max(...vals);
-  const range=max-min||Math.max(max*.02,1), H=250, L=70, R=18, T=18, B=38;
-  const x=i=>L+(pts.length===1?0:i/(pts.length-1))*(w-L-R);
-  const y=v=>T+(max-v)/range*(H-T-B);
-  const line=vals.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
-  const area=`${L},${H-B} ${line} ${x(pts.length-1)},${H-B}`;
-  const grid=[0,.5,1].map(t=>{const v=min+range*t,yy=y(v);return `<line x1="${L}" x2="${w-R}" y1="${yy}" y2="${yy}" stroke="#DCE8E3"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#58717A" font-size="10">${money(v)}</text>`}).join("");
-  const labels=[...new Set([0,Math.floor((pts.length-1)/2),pts.length-1])].map(i=>`<text x="${x(i)}" y="${H-9}" text-anchor="middle" fill="#58717A" font-size="10">${fmtDate(pts[i].fetched_at)}</text>`).join("");
-  lineEl.innerHTML=`<svg viewBox="0 0 ${w} ${H}" style="width:100%;height:100%;font-family:Tahoma">${grid}<polygon points="${area}" fill="rgba(78,141,156,.16)"/><polyline points="${line}" fill="none" stroke="#4E8D9C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${labels}</svg>`;
 }
 async function loadData(){
  if(busy)return;
@@ -508,23 +732,12 @@ async function loadData(){
    }));
   if(displayPrices.length!==allowed.size)throw new Error("همه دارایی‌های موردنیاز داشبورد از منبع دریافت نشدند");
   const referenceItems=Object.fromEntries(payload.items.map(item=>[item.id,item]));
+  currentRows=displayPrices;currentRefs=referenceItems;
   renderMetrics(displayPrices,referenceItems);
   renderCoins(displayPrices);
+  renderAssetDirectory();
+  if(routeAsset) updateAssetQuote();
   setConnection(true,payload.stale?"اتصال برقرار · آخرین داده ذخیره‌شده":"اتصال برقرار · داده زنده");
-  let hist=null;
-  try{
-   const historyResponse=await fetch("https://nerkhara.com/api/v1/history/usd.json",{cache:"no-store"});
-   if(historyResponse.ok){
-    const historyData=await historyResponse.json();
-    if(Array.isArray(historyData.points)){
-     hist={points:historyData.points.slice(-30).map(([date,price])=>({
-      price:Number(price)*10,
-      fetched_at:date
-     }))};
-    }
-   }
-  }catch(e){/* keep the current price dashboard available if historical data is temporarily unavailable */}
-  makeCharts(displayPrices,hist);
   document.querySelector("#error").style.display="none";
  }catch(e){
   setConnection(false,"خطا در دریافت داده");
@@ -538,6 +751,14 @@ async function loadData(){
   btn.textContent="⟳ بروزرسانی";
  }
 }
+
+document.querySelector("#metrics").addEventListener("click",e=>{
+ const card=e.target.closest(".metric-link");if(!card||e.target.closest(".source-link"))return;
+ location.href=routeUrl({asset:card.dataset.asset});
+});
+document.querySelector("#metrics").addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".metric-link")){e.preventDefault();location.href=routeUrl({asset:e.target.dataset.asset})}
+});
 document.querySelector("#refresh").addEventListener("click",loadData);
 (function(){
  const isMobile=document.documentElement.classList.contains('mobile-view');
@@ -549,7 +770,7 @@ document.querySelector("#refresh").addEventListener("click",loadData);
  }));
 })();
 
-loadData();setInterval(loadData,15*60*1000);
+initDashboardRoutes();loadData();setInterval(loadData,15*60*1000);
 
 async function loadStockResearch(){
  try{
