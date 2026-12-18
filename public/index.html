@@ -342,6 +342,17 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
 .metric-icon,.coin{color:#286B72}
 .metric-icon svg,.coin svg{stroke:currentColor}
 .btn:focus-visible,.nav a:focus-visible,.mobile-bottom-nav a:focus-visible{outline:2px solid #4E8D9C;outline-offset:2px}
+
+/* Mobile chart legibility: use the card height and give numeric labels room */
+.asset-detail-panel{height:auto;min-height:0}
+.asset-history-chart{height:440px!important;min-height:440px!important;padding:0!important}
+.asset-history-chart svg{width:100%;height:100%;display:block}
+@media(max-width:700px){
+ .asset-detail-panel{height:auto;min-height:0;padding:14px}
+ .asset-history-chart{height:380px!important;min-height:380px!important}
+ .asset-chart-title{margin-top:8px;margin-bottom:14px}
+ .history-status,.history-footnote{font-size:11px;line-height:2}
+}
 </style><script>(function(){try{if(new URLSearchParams(location.search).get('mobile')==='1')document.documentElement.classList.add('mobile-view')}catch(e){}})();</script></head>
 <body><div class="layout">
 <aside class="sidebar">
@@ -658,15 +669,15 @@ function drawAssetChart(period){
  const first=subset[0],last=subset[subset.length-1];
  const span=Math.floor((Date.parse(last.date+"T00:00:00Z")-Date.parse(first.date+"T00:00:00Z"))/86400000)+1,incomplete=span<days*.8;
  const values=subset.map(p=>p.value),min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.12||Math.max(Math.abs(max)*.01,1);
- const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=1000,H=400,L=150,R=22,T=34,B=68,iw=W-L-R,ih=H-T-B;
+ const lo=Math.max(0,min-pad),hi=max+pad,range=hi-lo||1,W=1000,H=440,L=270,R=24,T=38,B=76,iw=W-L-R,ih=H-T-B;
  const x=i=>L+(i/(subset.length-1))*iw,y=v=>T+((hi-v)/range)*ih;
  const path=subset.map((p,i)=>(i?"L":"M")+x(i).toFixed(2)+" "+y(p.value).toFixed(2)).join(" ");
  const area=path+" L "+x(subset.length-1)+" "+(H-B)+" L "+L+" "+(H-B)+" Z";
- const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3" stroke-width="1.5"/><text x="'+(L-12)+'" y="'+(yy+5)+'" text-anchor="end" fill="#123458" font-size="24" font-weight="900">'+formatChartAxisValue(v,routeAsset)+'</text>'}).join("");
+ const grid=[0,.5,1].map(t=>{const v=lo+range*t,yy=y(v);return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE8E3" stroke-width="1.5"/><text x="'+(L-12)+'" y="'+(yy+5)+'" text-anchor="end" fill="#123458" font-size="36" font-weight="900">'+formatChartAxisValue(v,routeAsset)+'</text>'}).join("");
  const idx=[...new Set([0,Math.floor((subset.length-1)/4),Math.floor((subset.length-1)/2),Math.floor(3*(subset.length-1)/4),subset.length-1])];
- const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#123458" font-size="21" font-weight="900">'+formatAssetDate(subset[i].date)+'</text>').join("");
+ const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#123458" font-size="30" font-weight="900">'+formatAssetDate(subset[i].date)+'</text>').join("");
  const svgStart='<svg viewBox="0 0 '+W+' '+H+'" role="img" tabindex="0" aria-label="نمودار تاریخی '+meta[routeAsset].label+'؛ برای مشاهده تاریخ و مبلغ دقیق، نمودار را لمس کنید." style="width:100%;height:100%;font-family:Tahoma,sans-serif"><text x="'+(W-R)+'" y="18" text-anchor="end" fill="#58717A" font-size="14" font-weight="700">'+(routeAsset==="xau"?"قیمت به دلار":"قیمت به ریال")+'</text><defs><linearGradient id="assetAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4E8D9C" stop-opacity=".28"/><stop offset="100%" stop-color="#85C79A" stop-opacity=".04"/></linearGradient></defs>';
- const crosshair='<g id="assetChartCrosshair" pointer-events="none" style="display:none"><line id="assetChartVLine" x1="'+x(subset.length-1)+'" x2="'+x(subset.length-1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#123458" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/><line id="assetChartHLine" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(last.value)+'" y2="'+y(last.value)+'" stroke="#123458" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/><circle id="assetChartHalo" cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="10" fill="#4E8D9C" opacity=".2"/><circle id="assetChartDot" cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458" stroke="#FFFFFF" stroke-width="2"/><g id="assetChartTip"><rect id="assetChartTipBg" x="0" y="0" width="270" height="70" rx="10" fill="#123458" stroke="#EDF7BD" stroke-width="1.5" opacity=".99"/><text id="assetChartTipDate" x="135" y="27" text-anchor="middle" textLength="238" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" font-size="16" font-weight="700" direction="rtl" unicode-bidi="plaintext"></text><text id="assetChartTipValue" x="135" y="53" text-anchor="middle" textLength="238" lengthAdjust="spacingAndGlyphs" fill="#EDF7BD" font-size="18" font-weight="900" direction="rtl" unicode-bidi="plaintext"></text></g></g>';
+ const crosshair='<g id="assetChartCrosshair" pointer-events="none" style="display:none"><line id="assetChartVLine" x1="'+x(subset.length-1)+'" x2="'+x(subset.length-1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#123458" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/><line id="assetChartHLine" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(last.value)+'" y2="'+y(last.value)+'" stroke="#123458" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/><circle id="assetChartHalo" cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="10" fill="#4E8D9C" opacity=".2"/><circle id="assetChartDot" cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458" stroke="#FFFFFF" stroke-width="2"/><g id="assetChartTip"><rect id="assetChartTipBg" x="0" y="0" width="360" height="88" rx="12" fill="#123458" stroke="#EDF7BD" stroke-width="2" opacity=".99"/><text id="assetChartTipDate" x="180" y="34" text-anchor="middle" textLength="326" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" font-size="23" font-weight="800" direction="rtl" unicode-bidi="plaintext"></text><text id="assetChartTipValue" x="180" y="68" text-anchor="middle" textLength="326" lengthAdjust="spacingAndGlyphs" fill="#EDF7BD" font-size="25" font-weight="900" direction="rtl" unicode-bidi="plaintext"></text></g></g>';
  el.innerHTML=svgStart+grid+'<path d="'+area+'" fill="url(#assetAreaFill)"/><path d="'+path+'" fill="none" stroke="#4E8D9C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458"/>'+labels+crosshair+'</svg>';
  const svg=el.querySelector("svg"),cross=svg.querySelector("#assetChartCrosshair");
  const vLine=svg.querySelector("#assetChartVLine"),hLine=svg.querySelector("#assetChartHLine"),dot=svg.querySelector("#assetChartDot"),halo=svg.querySelector("#assetChartHalo"),tip=svg.querySelector("#assetChartTip"),tipDate=svg.querySelector("#assetChartTipDate"),tipValue=svg.querySelector("#assetChartTipValue");
@@ -681,8 +692,8 @@ function drawAssetChart(period){
   vLine.setAttribute("x1",px);vLine.setAttribute("x2",px);
   hLine.setAttribute("y1",py);hLine.setAttribute("y2",py);
   dot.setAttribute("cx",px);dot.setAttribute("cy",py);halo.setAttribute("cx",px);halo.setAttribute("cy",py);
-  const tipX=px>W*.68?Math.max(L+4,px-282):Math.min(W-R-274,px+14);
-  const tipY=Math.max(T+4,Math.min(H-B-74,py-80));
+  const tipX=px>W*.66?Math.max(L+4,px-374):Math.min(W-R-364,px+14);
+  const tipY=Math.max(T+4,Math.min(H-B-92,py-98));
   tip.setAttribute("transform","translate("+tipX+" "+tipY+")");
   tipDate.textContent=formatAssetDate(p.date);
   tipValue.textContent=formatChartAxisValue(p.value,routeAsset)+" "+(routeAsset==="xau"?"دلار":"ریال");
