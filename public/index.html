@@ -368,9 +368,11 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
    </div>
    <div class="panel-title asset-chart-title"><h3>نمودار تغییرات قیمت</h3><small id="assetHistoryRangeLabel">۳۰ روز اخیر</small></div>
    <div class="period-tabs" id="assetPeriodTabs">
-    <button type="button" data-range="week">هفتگی · ۷ روز</button>
-    <button type="button" data-range="month" class="active">ماهانه · ۳۰ روز</button>
-    <button type="button" data-range="year">سالانه · ۳۶۵ روز</button>
+    <button type="button" data-range="week">چارت ۷ روزه</button>
+    <button type="button" data-range="month" class="active">چارت ۳۰ روزه</button>
+    <button type="button" data-range="quarter">چارت ۹۰ روزه</button>
+     <button type="button" data-range="halfyear">چارت ۱۸۰ روزه</button>
+     <button type="button" data-range="year">چارت ۳۶۵ روزه</button>
    </div>
    <div id="assetHistoryChart" class="asset-history-chart"><div class="empty">در حال دریافت تاریخچه قیمت...</div></div>
    <div id="assetHistoryStatus" class="history-status">تاریخچه روزانه از منبع داده دریافت می‌شود.</div>
@@ -540,7 +542,7 @@ function routeTitle(page,asset){
   charts:["نمودارهای بازار","تاریخچه قیمت و تغییرات دارایی‌های منتخب"],
   stocks:["تحلیل بنیادی سهام","پرونده تحلیلی و ارزش‌گذاری نمادهای منتخب"]
  };
- if(asset&&meta[asset])return [meta[asset].label+" · نمودار قیمت","تغییرات هفتگی، ماهانه و سالانه بر اساس تاریخچه روزانه"];
+ if(asset&&meta[asset])return [meta[asset].label+" · نمودار قیمت","تغییرات در بازه‌های یک هفته، یک ماه، سه ماه، شش ماه و یک سال بر اساس تاریخچه روزانه"];
  return titles[page]||titles.home;
 }
 function initDashboardRoutes(){
@@ -623,8 +625,8 @@ function renderAssetStats(){
 }
 function drawAssetChart(period){
  const el=document.querySelector("#assetHistoryChart"),label=document.querySelector("#assetHistoryRangeLabel");
- const tabs=document.querySelectorAll("#assetPeriodTabs button"),days=period==="week"?7:period==="year"?365:30;
- label.textContent=period==="week"?"۷ روز اخیر":period==="year"?"۳۶۵ روز اخیر":"۳۰ روز اخیر";
+ const tabs=document.querySelectorAll("#assetPeriodTabs button"),days=({week:7,month:30,quarter:90,halfyear:180,year:365})[period]||30;
+ label.textContent=({week:"۷ روز اخیر",month:"۳۰ روز اخیر",quarter:"۹۰ روز اخیر",halfyear:"۱۸۰ روز اخیر",year:"۳۶۵ روز اخیر"})[period]||"۳۰ روز اخیر";
  tabs.forEach(b=>b.classList.toggle("active",b.dataset.range===period));
  if(!assetHistory||!assetHistory.points.length){el.innerHTML='<div class="empty">تاریخچه قیمت برای این دارایی در منبع موجود نیست.</div>';return}
  const subset=periodWindow(assetHistory.points,days);
