@@ -402,7 +402,7 @@ html.mobile-view .mobile-bottom-nav a.active{background:#EDF7BD;color:#123458}
    </div>
    <div id="assetHistoryChart" class="asset-history-chart"><div class="empty">در حال دریافت تاریخچه قیمت...</div></div>
    <div id="assetHistoryStatus" class="history-status">تاریخچه روزانه از منبع داده دریافت می‌شود.</div>
-   <div class="history-footnote">نقاط نمودار، میانگین ثبت‌شده روزانه در منبع NerkhAra هستند؛ بنابراین ممکن است با قیمت لحظه‌ای کارت بالا اختلاف جزئی داشته باشند. درصد تغییر هر بازه از اولین و آخرین نقطه موجود در همان بازه محاسبه می‌شود.</div>
+   <div id="assetHistoryFootnote" class="history-footnote">نقاط نمودار، میانگین ثبت‌شده روزانه در منبع NerkhAra هستند؛ بنابراین ممکن است با قیمت لحظه‌ای کارت بالا اختلاف جزئی داشته باشند. درصد تغییر هر بازه از اولین و آخرین نقطه موجود در همان بازه محاسبه می‌شود.</div>
   </section>
  </div>
 
@@ -668,7 +668,7 @@ function drawAssetChart(period){
  const idx=[...new Set([0,Math.floor((subset.length-1)/4),Math.floor((subset.length-1)/2),Math.floor(3*(subset.length-1)/4),subset.length-1])];
  const labels=idx.map(i=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="#123458" font-size="21" font-weight="900">'+formatAssetDate(subset[i].date)+'</text>').join("");
  const svgStart='<svg viewBox="0 0 '+W+' '+H+'" role="img" tabindex="0" aria-label="نمودار تاریخی '+meta[routeAsset].label+'؛ برای مشاهده تاریخ و مبلغ دقیق، نمودار را لمس کنید." style="width:100%;height:100%;font-family:Tahoma,sans-serif"><text x="'+(W-R)+'" y="18" text-anchor="end" fill="#58717A" font-size="14" font-weight="700">'+(routeAsset==="xau"?"قیمت به دلار":"قیمت به ریال")+'</text><defs><linearGradient id="assetAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4E8D9C" stop-opacity=".28"/><stop offset="100%" stop-color="#85C79A" stop-opacity=".04"/></linearGradient></defs>';
- const crosshair='<g id="assetChartCrosshair" pointer-events="none" style="display:none"><line id="assetChartVLine" x1="'+x(subset.length-1)+'" x2="'+x(subset.length-1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#123458" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/><line id="assetChartHLine" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(last.value)+'" y2="'+y(last.value)+'" stroke="#123458" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/><circle id="assetChartHalo" cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="10" fill="#4E8D9C" opacity=".2"/><circle id="assetChartDot" cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458" stroke="#FFFFFF" stroke-width="2"/><g id="assetChartTip"><rect id="assetChartTipBg" x="0" y="0" width="420" height="116" rx="13" fill="#123458" stroke="#EDF7BD" stroke-width="2" opacity=".99"/><text id="assetChartTipDate" x="210" y="45" text-anchor="middle" textLength="382" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" font-size="25" font-weight="800" direction="rtl" unicode-bidi="plaintext"></text><text id="assetChartTipValue" x="210" y="91" text-anchor="middle" textLength="382" lengthAdjust="spacingAndGlyphs" fill="#EDF7BD" font-size="27" font-weight="900" direction="rtl" unicode-bidi="plaintext"></text></g></g>';
+ const crosshair='<g id="assetChartCrosshair" pointer-events="none" style="display:none"><line id="assetChartVLine" x1="'+x(subset.length-1)+'" x2="'+x(subset.length-1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#123458" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/><line id="assetChartHLine" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(last.value)+'" y2="'+y(last.value)+'" stroke="#123458" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/><circle id="assetChartHalo" cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="10" fill="#4E8D9C" opacity=".2"/><circle id="assetChartDot" cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458" stroke="#FFFFFF" stroke-width="2"/><g id="assetChartTip"><rect id="assetChartTipBg" x="0" y="0" width="420" height="144" rx="14" fill="#123458" stroke="#EDF7BD" stroke-width="2" opacity=".99"/><text id="assetChartTipDate" x="210" y="54" text-anchor="middle" textLength="382" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" font-size="26" font-weight="800" direction="rtl" unicode-bidi="plaintext"></text><text id="assetChartTipValue" x="210" y="110" text-anchor="middle" textLength="382" lengthAdjust="spacingAndGlyphs" fill="#EDF7BD" font-size="28" font-weight="900" direction="rtl" unicode-bidi="plaintext"></text></g></g>';
  el.innerHTML=svgStart+grid+'<path d="'+area+'" fill="url(#assetAreaFill)"/><path d="'+path+'" fill="none" stroke="#4E8D9C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x(subset.length-1)+'" cy="'+y(last.value)+'" r="5.5" fill="#123458"/>'+labels+crosshair+'</svg>';
  const svg=el.querySelector("svg"),cross=svg.querySelector("#assetChartCrosshair");
  const vLine=svg.querySelector("#assetChartVLine"),hLine=svg.querySelector("#assetChartHLine"),dot=svg.querySelector("#assetChartDot"),halo=svg.querySelector("#assetChartHalo"),tip=svg.querySelector("#assetChartTip"),tipDate=svg.querySelector("#assetChartTipDate"),tipValue=svg.querySelector("#assetChartTipValue");
@@ -684,7 +684,7 @@ function drawAssetChart(period){
   hLine.setAttribute("y1",py);hLine.setAttribute("y2",py);
   dot.setAttribute("cx",px);dot.setAttribute("cy",py);halo.setAttribute("cx",px);halo.setAttribute("cy",py);
   const tipX=px>W*.66?Math.max(L+4,px-434):Math.min(W-R-424,px+14);
-  const tipY=Math.max(T+4,Math.min(H-B-120,py-126));
+  const tipY=Math.max(T+4,Math.min(H-B-148,py-154));
   tip.setAttribute("transform","translate("+tipX+" "+tipY+")");
   tipDate.textContent=formatAssetDate(p.date);
   tipValue.textContent=formatChartAxisValue(p.value,routeAsset)+" "+(routeAsset==="xau"?"دلار":"ریال");
@@ -696,7 +696,7 @@ function drawAssetChart(period){
  svg.addEventListener("pointermove",ev=>{if(ev.pointerType!=="mouse"||ev.buttons)handlePointer(ev)});
  svg.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse"&&!ev.buttons)cross.style.display="none"});
  svg.addEventListener("keydown",ev=>{if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){ev.preventDefault();selectedIndex=Math.max(0,Math.min(subset.length-1,selectedIndex+(ev.key==="ArrowRight"?1:-1)));const px=x(selectedIndex),rect=svg.getBoundingClientRect();selectPoint(rect.left+(px/W)*rect.width)}});
- document.querySelector("#assetHistoryStatus").textContent=(incomplete?'داده کامل این بازه در منبع موجود نیست؛ نمودار فقط '+span+' روز تاریخچه موجود را نمایش می‌دهد. ':'')+"بازه نمودار: "+formatAssetDate(first.date)+" تا "+formatAssetDate(last.date)+" · "+subset.length+" نقطه روزانه. برای مشاهده تاریخ و مبلغ هر نقطه، نمودار را لمس کنید. آخرین تاریخ تاریخچه: "+formatAssetDate(assetHistory.last||last.date)+".";
+ document.querySelector("#assetHistoryStatus").textContent=(incomplete?'داده کامل این بازه در منبع موجود نیست؛ نمودار فقط '+span+' روز تاریخچه موجود را نمایش می‌دهد. ':'')+"بازه نمودار: "+formatAssetDate(first.date)+" تا "+formatAssetDate(last.date)+" · "+subset.length+" نقطه روزانه · منبع: "+(assetHistory.sourceName||"NerkhAra")+". برای مشاهده تاریخ و مبلغ هر نقطه، نمودار را لمس کنید. آخرین تاریخ تاریخچه: "+formatAssetDate(assetHistory.last||last.date)+".";
 }
 async function loadAssetDetail(id){
  const m=meta[id];if(!m)return;
@@ -719,7 +719,33 @@ async function loadAssetDetail(id){
   }
   if(!Array.isArray(data.points)||!data.points.length)throw new Error("فایل تاریخچه برای این دارایی داده قابل ترسیم ندارد.");
   const scale=data.unit==="toman"?10:1;
-  assetHistory={id,first:data.first,last:data.last,generated:data.generated_utc,unit:data.unit,points:data.points.map(p=>({date:p[0],value:Number(p[1])*scale})).filter(p=>Number.isFinite(p.value)).sort((a,b)=>a.date.localeCompare(b.date))};
+  let historyPoints=data.points.map(p=>({date:p[0],value:Number(p[1])*scale})).filter(p=>Number.isFinite(p.value)).sort((a,b)=>a.date.localeCompare(b.date));
+  let historySource="NerkhAra",historySourceUrl="https://nerkhara.com/";
+  // NerkhAra's XAU history currently contains only a few September 2026 points.
+  // Use the documented public one-year daily XAU/USD archive as the chart source.
+  if(id==="xau"){
+   try{
+    let fallback=historyCache["xau-goldprice-dev"];
+    if(!fallback){
+     const fr=await fetch("https://api.goldprice.dev/v1/public/xau-history",{cache:"no-store"});
+     if(!fr.ok)throw new Error("منبع جایگزین تاریخچه انس پاسخ نداد.");
+     fallback=await fr.json();historyCache["xau-goldprice-dev"]=fallback;
+    }
+    const series=Array.isArray(fallback.series)?fallback.series:[];
+    const fallbackPoints=series.map(p=>({date:String(p.date||""),value:Number(p.close)})).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(p.value)&&p.value>0).sort((a,b)=>a.date.localeCompare(b.date));
+    if(fallbackPoints.length>=30){
+     historyPoints=fallbackPoints;
+     historySource="GoldPrice.dev";
+     historySourceUrl="https://goldprice.dev/";
+    }
+   }catch(fallbackError){console.warn("XAU fallback history unavailable:",fallbackError)}
+  }
+  if(historyPoints.length<1)throw new Error("فایل تاریخچه برای این دارایی داده قابل ترسیم ندارد.");
+  assetHistory={id,first:historyPoints[0].date,last:historyPoints[historyPoints.length-1].date,generated:data.generated_utc,unit:data.unit,sourceName:historySource,sourceUrl:historySourceUrl,points:historyPoints};
+  const foot=document.querySelector("#assetHistoryFootnote");
+  if(foot)foot.textContent=id==="xau"&&historySource==="GoldPrice.dev"
+   ?"تاریخچه نمودار انس جهانی بر اساس قیمت‌های روزانه XAU/USD از GoldPrice.dev است؛ قیمت لحظه‌ای بالای صفحه همچنان از NerkhAra دریافت می‌شود، بنابراین اختلاف جزئی بین قیمت لحظه‌ای و آخرین نقطه نمودار طبیعی است. درصد تغییر هر بازه از اولین و آخرین نقطه موجود در همان بازه محاسبه می‌شود."
+   :"نقاط نمودار، میانگین ثبت‌شده روزانه در منبع NerkhAra هستند؛ بنابراین ممکن است با قیمت لحظه‌ای کارت بالا اختلاف جزئی داشته باشند. درصد تغییر هر بازه از اولین و آخرین نقطه موجود در همان بازه محاسبه می‌شود.";
   renderAssetStats();drawAssetChart("month");
  }catch(e){
   document.querySelector("#assetHistoryStats").innerHTML='<div class="history-stat"><small>تاریخچه قیمت</small><strong>در دسترس نیست</strong><span>منبع برای این دارایی تاریخچه قابل استفاده ارائه نکرد.</span></div>';
