@@ -396,7 +396,15 @@ function setupStockWatchlist(){
  const key='marketViewStockWatchlistV1';
  const input=document.querySelector('#stockSymbolInput'), list=document.querySelector('#stockWatchlistItems');
  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
- const draw=()=>{const items=read();list.innerHTML='<span class="watchlist-item">افق <small>تحلیل‌شده</small></span>'+items.map(x=>'<span class="watchlist-item">'+x+' <small>در انتظار تحلیل</small></span>').join('')};
+ const draw=()=>{
+  const items=read();
+  list.innerHTML='<span class="watchlist-item">افق <small>تحلیل‌شده</small></span>'+items.map(x=>'<span class="watchlist-item">'+x+' <small>در انتظار تحلیل</small><button type="button" class="watch-remove" data-symbol="'+x+'" aria-label="حذف '+x+'">×</button></span>').join('');
+  list.querySelectorAll('.watch-remove').forEach(btn=>btn.addEventListener('click',()=>{
+   const sym=btn.getAttribute('data-symbol');
+   localStorage.setItem(key,JSON.stringify(read().filter(x=>x!==sym)));
+   draw();
+  }));
+ };
  document.querySelector('#addStockSymbol').addEventListener('click',()=>{
   const v=(input.value||'').trim().replace(/[^\u0600-\u06FF\w]/g,'');
   if(!v)return;
